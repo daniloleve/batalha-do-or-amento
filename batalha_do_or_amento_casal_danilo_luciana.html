@@ -1,0 +1,2120 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#6fd2ff" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <title>Batalha do Orçamento — Mês a Mês (Casal)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --ink: #2b1608;
+    }
+
+    body {
+      font-family: 'Nunito', sans-serif;
+      min-height: 100vh;
+      overflow-x: hidden;
+      background: linear-gradient(180deg, #64ceff 0%, #aae7ff 56%, #dff7ff 100%);
+      color: var(--ink);
+    }
+
+    .font-cartoon {
+      font-family: 'Fredoka', 'Nunito', sans-serif;
+    }
+
+    .cartoon-title {
+      font-family: 'Fredoka', sans-serif;
+      font-weight: 700;
+      color: #ffbe2e;
+      -webkit-text-stroke: 3.5px #2b1608;
+      text-shadow: 0 5px 0 #2b1608, 0 8px 18px rgba(43, 22, 8, 0.25);
+      line-height: 0.96;
+      letter-spacing: -0.01em;
+    }
+
+    .cartoon-subtitle {
+      font-family: 'Fredoka', sans-serif;
+      font-weight: 700;
+      color: #fff8d6;
+      -webkit-text-stroke: 2.2px #2b1608;
+      text-shadow: 0 3px 0 #2b1608;
+    }
+
+    .cartoon-outline {
+      border: 3.5px solid #2b1608;
+      box-shadow: 0 6px 0 #2b1608;
+    }
+
+    .cartoon-outline-sm {
+      border: 3px solid #2b1608;
+      box-shadow: 0 4px 0 #2b1608;
+    }
+
+    .cartoon-btn {
+      border: 3px solid #2b1608;
+      box-shadow: 0 4px 0 #2b1608;
+      transition: transform 0.12s ease, box-shadow 0.12s ease, filter 0.15s ease;
+    }
+
+    .cartoon-btn:hover {
+      filter: brightness(1.04);
+      transform: translateY(-1px);
+      box-shadow: 0 5px 0 #2b1608;
+    }
+
+    .cartoon-btn:active {
+      transform: translateY(3px);
+      box-shadow: 0 1px 0 #2b1608;
+    }
+
+    /* Selos de Status */
+    .jagged-badge-red {
+      background: linear-gradient(180deg, #ff7b61 0%, #ef3b2d 100%);
+      color: #fff6bd;
+      font-family: 'Fredoka', sans-serif;
+      font-weight: 700;
+      border: 3px solid #2b1608;
+      box-shadow: 0 4px 0 #2b1608;
+      transform: rotate(-2.5deg);
+    }
+
+    .jagged-badge-warn {
+      background: linear-gradient(180deg, #ffe26a 0%, #ffab19 100%);
+      color: #d91e18;
+      font-family: 'Fredoka', sans-serif;
+      font-weight: 700;
+      border: 3px solid #2b1608;
+      box-shadow: 0 4px 0 #2b1608;
+      transform: rotate(2.2deg);
+    }
+
+    .pill-paid {
+      background: linear-gradient(180deg, #86ef54 0%, #37c427 100%);
+      color: #ffffff;
+      font-family: 'Fredoka', sans-serif;
+      font-weight: 700;
+      -webkit-text-stroke: 1.5px #1b4d12;
+      border: 3px solid #2b1608;
+      box-shadow: 0 4px 0 #2b1608, 0 0 18px rgba(74, 222, 128, 0.75);
+    }
+
+    .pill-goal {
+      background: linear-gradient(180deg, #ffe359 0%, #f59e0b 100%);
+      color: #ffffff;
+      font-family: 'Fredoka', sans-serif;
+      font-weight: 700;
+      -webkit-text-stroke: 1.5px #5c2d06;
+      border: 3px solid #2b1608;
+      box-shadow: 0 4px 0 #2b1608;
+    }
+
+    @keyframes floatCloud {
+      0%, 100% { transform: translateX(0px) translateY(0px); }
+      50% { transform: translateX(14px) translateY(-5px); }
+    }
+
+    .cloud-float-slow {
+      animation: floatCloud 10s ease-in-out infinite;
+    }
+
+    .cloud-float-alt {
+      animation: floatCloud 13s ease-in-out infinite reverse;
+    }
+
+    @keyframes kidHop {
+      0%, 100% { transform: translateY(0px) rotate(-2deg); }
+      50% { transform: translateY(-7px) rotate(3deg); }
+    }
+
+    .kid-hop {
+      animation: kidHop 1.8s ease-in-out infinite;
+    }
+
+    /* Conectores entre as fases no desktop */
+    @media (min-width: 1024px) {
+      .phase-connector::after {
+        content: "";
+        position: absolute;
+        top: 52%;
+        right: -24px;
+        width: 24px;
+        height: 14px;
+        background: var(--connector-color, #ef4444);
+        border-top: 3px solid #2b1608;
+        border-bottom: 3px solid #2b1608;
+        z-index: 1;
+        border-radius: 999px;
+      }
+      .phase-grid-item:last-child .phase-connector::after {
+        display: none;
+      }
+    }
+
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(43, 22, 8, 0.25);
+      border-radius: 999px;
+    }
+  </style>
+</head>
+<body class="relative selection:bg-amber-300 selection:text-amber-950">
+
+  <!-- Céu com nuvens e colinas suaves ao fundo -->
+  <div class="pointer-events-none fixed inset-0 overflow-hidden z-0" aria-hidden="true">
+    <svg class="cloud-float-slow absolute top-8 left-[6%] w-36 sm:w-48 opacity-90" viewBox="0 0 220 110" fill="none">
+      <path d="M24 94H196C205.389 94 213 86.3888 213 77C213 68.268 206.416 61.0724 197.949 60.1112C193.293 45.7924 179.894 35.5 164 35.5C157.882 35.5 152.111 37.0672 147.078 39.8256C139.503 23.6223 123.09 12.4 104 12.4C79.4243 12.4 59.3502 31.4904 57.6247 55.6946C52.5734 53.9566 47.1473 53 41.5 53C20.237 53 3 70.237 3 91.5C3 92.8807 4.11929 94 5.5 94H24Z" fill="#FFFFFF" fill-opacity="0.93"/>
+    </svg>
+
+    <svg class="cloud-float-alt absolute top-16 right-[5%] w-40 sm:w-56 opacity-90" viewBox="0 0 220 110" fill="none">
+      <path d="M24 94H196C205.389 94 213 86.3888 213 77C213 68.268 206.416 61.0724 197.949 60.1112C193.293 45.7924 179.894 35.5 164 35.5C157.882 35.5 152.111 37.0672 147.078 39.8256C139.503 23.6223 123.09 12.4 104 12.4C79.4243 12.4 59.3502 31.4904 57.6247 55.6946C52.5734 53.9566 47.1473 53 41.5 53C20.237 53 3 70.237 3 91.5C3 92.8807 4.11929 94 5.5 94H24Z" fill="#FFFFFF" fill-opacity="0.9"/>
+    </svg>
+
+    <!-- Colinas suaves na base -->
+    <svg class="absolute bottom-0 left-0 w-full h-36 sm:h-48 opacity-75" viewBox="0 0 1440 220" preserveAspectRatio="none" fill="none">
+      <path d="M0 130C240 60 480 180 760 110C1040 40 1260 140 1440 95V220H0V130Z" fill="#bbf7d0"/>
+      <path d="M0 165C320 110 620 205 940 145C1190 98 1340 160 1440 145V220H0V165Z" fill="#86efac" fill-opacity="0.7"/>
+    </svg>
+  </div>
+
+  <!-- Conteúdo Principal -->
+  <div class="relative z-10 max-w-7xl mx-auto px-3 sm:px-6 py-4 sm:py-6">
+
+    <!-- CABEÇALHO: Esquerda (Título), Centro (Baú + Moeda), Direita (Mês + Sala do Casal + Quem está lançando) -->
+    <header class="grid grid-cols-1 xl:grid-cols-12 gap-4 items-start mb-6">
+
+      <!-- ESQUERDA: Título Cartunesco -->
+      <div class="xl:col-span-3 flex items-center justify-between xl:flex-col xl:items-start gap-2">
+        <div>
+          <h1 class="cartoon-title text-4xl sm:text-5xl">
+            Batalha do<br />Orçamento
+          </h1>
+          <p class="cartoon-subtitle text-xl sm:text-2xl mt-1">
+            Mês a Mês
+          </p>
+        </div>
+
+        <!-- Botão de Som + Ajuda Rápida no Mobile -->
+        <div class="flex items-center gap-2 xl:mt-2">
+          <button
+            id="btnToggleSound"
+            type="button"
+            class="cartoon-btn px-3 py-1.5 rounded-2xl bg-white/90 font-cartoon font-bold text-xs sm:text-sm flex items-center gap-1"
+            title="Ativar ou desativar efeitos sonoros"
+          >
+            <span id="soundIcon">🔊</span>
+            <span id="soundLabel">Som ON</span>
+          </button>
+          <button
+            id="btnHelp"
+            type="button"
+            class="cartoon-btn w-9 h-9 rounded-full bg-gradient-to-b from-amber-300 to-amber-500 font-cartoon font-bold text-base flex items-center justify-center"
+            title="Como funciona o modo casal"
+          >
+            ?
+          </button>
+        </div>
+      </div>
+
+      <!-- CENTRO: Baú Total de Ouro + Moeda Saldo Livre -->
+      <div class="xl:col-span-5 flex flex-col gap-3">
+        <!-- Baú do Tesouro -->
+        <div class="bg-white/90 backdrop-blur-md rounded-3xl cartoon-outline p-3.5 sm:p-4 flex items-center gap-3.5">
+          <div class="w-16 h-16 sm:w-20 sm:h-20 shrink-0 flex items-center justify-center">
+            <svg viewBox="0 0 120 110" class="w-full h-full drop-shadow">
+              <ellipse cx="60" cy="100" rx="44" ry="8" fill="#2b1608" fill-opacity="0.18"/>
+              <path d="M18 46C18 24 36 14 60 14C84 14 102 24 102 46V54H18V46Z" fill="#d97724" stroke="#2b1608" stroke-width="4.5" stroke-linejoin="round"/>
+              <rect x="28" y="18" width="11" height="36" rx="3" fill="#fbbf24" stroke="#2b1608" stroke-width="3.5"/>
+              <rect x="81" y="18" width="11" height="36" rx="3" fill="#fbbf24" stroke="#2b1608" stroke-width="3.5"/>
+              <rect x="20" y="52" width="80" height="42" rx="10" fill="#f59e2d" stroke="#2b1608" stroke-width="4.5"/>
+              <rect x="29" y="52" width="10" height="42" fill="#fbbf24" stroke="#2b1608" stroke-width="3.5"/>
+              <rect x="81" y="52" width="10" height="42" fill="#fbbf24" stroke="#2b1608" stroke-width="3.5"/>
+              <rect x="52" y="45" width="16" height="18" rx="4" fill="#fde047" stroke="#2b1608" stroke-width="3.5"/>
+              <circle cx="47" cy="72" r="4" fill="#2b1608"/>
+              <circle cx="73" cy="72" r="4" fill="#2b1608"/>
+              <circle cx="45.5" cy="70.5" r="1.4" fill="#ffffff"/>
+              <circle cx="71.5" cy="70.5" r="1.4" fill="#ffffff"/>
+              <ellipse cx="41" cy="77" rx="4.5" ry="2.5" fill="#fb7185" fill-opacity="0.65"/>
+              <ellipse cx="79" cy="77" rx="4.5" ry="2.5" fill="#fb7185" fill-opacity="0.65"/>
+              <path d="M54 75C56 80 64 80 66 75" stroke="#2b1608" stroke-width="3.5" stroke-linecap="round" fill="none"/>
+            </svg>
+          </div>
+
+          <div class="flex-1 min-w-0">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-cartoon font-bold text-amber-950 text-sm sm:text-base leading-tight">
+                Total de Ouro no Mês
+              </span>
+              <button
+                id="btnEditGold"
+                type="button"
+                class="cartoon-btn px-2.5 py-1 rounded-xl bg-amber-300 text-amber-950 font-cartoon font-bold text-xs shrink-0"
+                title="Editar entradas de Danilo e Luciana"
+              >
+                ✏️ Entradas
+              </button>
+            </div>
+
+            <button
+              id="btnTotalGoldClick"
+              type="button"
+              class="text-left font-cartoon font-bold text-2xl sm:text-3xl text-amber-950 hover:text-amber-700 transition truncate block w-full"
+              title="Clique para editar as entradas do casal"
+            >
+              R$ 19.196,50
+            </button>
+
+            <div class="mt-1.5 bg-amber-950/15 rounded-full p-1 border-2 border-[#2b1608]">
+              <div
+                id="goldBarFill"
+                class="h-3.5 rounded-full transition-all duration-500 bg-gradient-to-r from-rose-500 via-amber-400 to-emerald-400"
+                style="width: 78%;"
+              ></div>
+            </div>
+            <div class="flex justify-between text-[11px] font-extrabold text-amber-950/80 mt-1">
+              <span id="coupleIncomeSplitLabel">Danilo + Luciana</span>
+              <span id="goldUsagePercent">79% comprometido</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Moeda do Saldo Livre -->
+        <div class="bg-white/90 backdrop-blur-md rounded-3xl cartoon-outline p-3.5 sm:p-4 flex items-center gap-3.5">
+          <div class="w-16 h-16 sm:w-20 sm:h-20 shrink-0 flex items-center justify-center">
+            <svg viewBox="0 0 110 110" class="w-full h-full drop-shadow">
+              <ellipse cx="55" cy="101" rx="34" ry="6" fill="#2b1608" fill-opacity="0.16"/>
+              <circle cx="55" cy="54" r="42" fill="#facc15" stroke="#2b1608" stroke-width="4.5"/>
+              <circle cx="55" cy="54" r="34" fill="#fde047" stroke="#eab308" stroke-width="2.5"/>
+              <path d="M36 50C38 44 45 44 47 50" stroke="#2b1608" stroke-width="4" stroke-linecap="round" fill="none"/>
+              <path d="M63 50C65 44 72 44 74 50" stroke="#2b1608" stroke-width="4" stroke-linecap="round" fill="none"/>
+              <ellipse cx="34" cy="59" rx="5" ry="3" fill="#fb923c" fill-opacity="0.65"/>
+              <ellipse cx="76" cy="59" rx="5" ry="3" fill="#fb923c" fill-opacity="0.65"/>
+              <path d="M44 61C48 69 62 69 66 61" stroke="#2b1608" stroke-width="4" stroke-linecap="round" fill="none"/>
+            </svg>
+          </div>
+
+          <div class="flex-1 min-w-0">
+            <div class="font-cartoon font-bold text-amber-950 text-base sm:text-lg leading-tight">
+              Saldo Livre
+            </div>
+            <div id="freeBalanceDisplay" class="font-cartoon font-bold text-2xl sm:text-3xl text-emerald-700 truncate">
+              R$ 4.078,08
+            </div>
+            <p class="text-xs font-extrabold text-amber-950/85 leading-snug mt-0.5">
+              Ouro Disponível p/ Guardar ou Gastar!
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- DIREITA: Mês + Sala do Casal (2/2 vagas) + Quem está lançando -->
+      <div class="xl:col-span-4 flex flex-col gap-2.5">
+        <!-- Seletor de Mês -->
+        <div class="bg-white/90 backdrop-blur-md rounded-2xl cartoon-outline-sm p-2.5 flex items-center justify-between gap-1.5">
+          <div class="flex items-center gap-1 flex-1 min-w-0">
+            <button
+              id="btnPrevMonth"
+              type="button"
+              class="cartoon-btn w-8 h-8 rounded-xl bg-amber-300 font-cartoon font-bold text-sm flex items-center justify-center shrink-0"
+              title="Mês anterior"
+            >
+              ◀
+            </button>
+            <select
+              id="monthSelect"
+              aria-label="Selecionar mês"
+              class="bg-transparent font-cartoon font-bold text-amber-950 text-sm sm:text-base px-1.5 py-1 focus:outline-none cursor-pointer truncate flex-1"
+            ></select>
+            <button
+              id="btnNextMonth"
+              type="button"
+              class="cartoon-btn w-8 h-8 rounded-xl bg-amber-300 font-cartoon font-bold text-sm flex items-center justify-center shrink-0"
+              title="Próximo mês"
+            >
+              ▶
+            </button>
+          </div>
+          <button
+            id="btnNewMonth"
+            type="button"
+            class="cartoon-btn px-3 py-1.5 rounded-xl bg-gradient-to-b from-sky-300 to-sky-500 text-amber-950 font-cartoon font-bold text-xs sm:text-sm shrink-0"
+          >
+            + Novo Mês
+          </button>
+        </div>
+
+        <!-- Card Sala do Casal (2/2 vagas) -->
+        <div class="bg-white/90 backdrop-blur-md rounded-2xl cartoon-outline-sm p-2.5 flex items-center justify-between gap-2">
+          <div class="min-w-0">
+            <div class="flex items-center gap-1.5">
+              <span id="syncDot" class="w-2.5 h-2.5 rounded-full bg-amber-500 inline-block shrink-0"></span>
+              <span id="roomStatusTitle" class="font-cartoon font-bold text-xs sm:text-sm text-amber-950 truncate">
+                Sala do Casal (2/2 vagas)
+              </span>
+            </div>
+            <p id="roomSubStatus" class="text-[11px] font-bold text-amber-900/80 truncate mt-0.5">
+              Modo Teste Local • Código: <span class="font-black">CASA42</span>
+            </p>
+          </div>
+          <button
+            id="btnCoupleRoom"
+            type="button"
+            class="cartoon-btn px-3 py-1.5 rounded-xl bg-gradient-to-b from-pink-300 to-rose-400 text-amber-950 font-cartoon font-bold text-xs sm:text-sm shrink-0"
+          >
+            💑 Parear
+          </button>
+        </div>
+
+        <!-- Seletor de Quem está Lançando (Danilo ou Luciana) -->
+        <div class="bg-white/90 backdrop-blur-md rounded-2xl cartoon-outline-sm p-2.5 flex items-center justify-between gap-2">
+          <span class="font-cartoon font-bold text-xs sm:text-sm text-amber-950 shrink-0">
+            Jogando agora:
+          </span>
+          <div class="grid grid-cols-2 gap-1.5 flex-1 max-w-[230px]">
+            <button
+              id="btnActorDanilo"
+              type="button"
+              data-actor="Danilo"
+              class="cartoon-btn py-1.5 px-2.5 rounded-xl font-cartoon font-bold text-xs sm:text-sm flex items-center justify-center gap-1 bg-sky-400 text-amber-950"
+            >
+              <span>👨🏽</span>
+              <span>Danilo</span>
+            </button>
+            <button
+              id="btnActorLuciana"
+              type="button"
+              data-actor="Luciana"
+              class="cartoon-btn py-1.5 px-2.5 rounded-xl font-cartoon font-bold text-xs sm:text-sm flex items-center justify-center gap-1 bg-white text-amber-950"
+            >
+              <span>👩🏽</span>
+              <span>Luciana</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- TRILHA DAS 5 FASES CONECTADAS -->
+    <section aria-label="Trilha das Fases do Orçamento" class="mb-7">
+      <div class="flex items-center justify-between gap-2 mb-2 px-1">
+        <span class="font-cartoon font-bold text-sm sm:text-base text-amber-950 bg-white/80 px-3 py-1 rounded-full border-2 border-[#2b1608]">
+          🗺️ Clique no selo de cada fase para avançar o status (Pendente → Em Andamento → Pago!)
+        </span>
+        <button
+          id="btnAddPhase"
+          type="button"
+          class="cartoon-btn px-3 py-1.5 rounded-2xl bg-gradient-to-b from-lime-300 to-emerald-500 text-amber-950 font-cartoon font-bold text-xs sm:text-sm shrink-0"
+        >
+          ＋ Nova Fase
+        </button>
+      </div>
+
+      <!-- Em mobile: scroll horizontal suave ou empilhado; aqui empilhado no mobile pequeno e grid 5 colunas no desktop -->
+      <div id="phasesGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-6 lg:gap-4 items-stretch pt-6 pb-2">
+        <!-- Cards gerados via JS -->
+      </div>
+    </section>
+
+    <!-- PAINEL DUPLO: 1. Baú de Entradas (Danilo + Luciana) | 2. Lançamentos Extras / Gastos Avulsos -->
+    <section class="grid grid-cols-1 lg:grid-cols-2 gap-5 mb-6">
+
+      <!-- Coluna 1: Baú de Entradas (Ouro do Mês) -->
+      <div class="bg-white/90 backdrop-blur-md rounded-3xl cartoon-outline p-4 sm:p-5 flex flex-col justify-between">
+        <div>
+          <div class="flex items-center justify-between gap-2 pb-3 border-b-2 border-amber-950/15">
+            <div>
+              <h2 class="font-cartoon font-bold text-lg sm:text-xl text-amber-950">
+                💰 Baú de Entradas (Ouro do Mês)
+              </h2>
+              <p class="text-xs font-bold text-amber-900/75">
+                Soma das entradas de Danilo e Luciana no mês
+              </p>
+            </div>
+            <button
+              id="btnAddIncomeItem"
+              type="button"
+              class="cartoon-btn px-3 py-1.5 rounded-xl bg-emerald-400 font-cartoon font-bold text-xs sm:text-sm shrink-0"
+            >
+              + Entrada
+            </button>
+          </div>
+
+          <div id="incomesList" class="space-y-2 mt-3 max-h-64 overflow-y-auto pr-1">
+            <!-- Itens de entrada renderizados via JS -->
+          </div>
+        </div>
+
+        <div class="mt-4 pt-3 border-t-2 border-amber-950/15 flex items-center justify-between text-xs sm:text-sm font-extrabold text-amber-950">
+          <span id="incomesByMemberSummary">Danilo: R$ 0,00 • Luciana: R$ 0,00</span>
+          <span id="incomesTotalBadge" class="font-cartoon text-base text-emerald-700">R$ 19.196,50</span>
+        </div>
+      </div>
+
+      <!-- Coluna 2: Lançamentos Extras / Gastos Avulsos -->
+      <div class="bg-white/90 backdrop-blur-md rounded-3xl cartoon-outline p-4 sm:p-5 flex flex-col justify-between">
+        <div>
+          <div class="flex items-center justify-between gap-2 pb-3 border-b-2 border-amber-950/15">
+            <div>
+              <h2 class="font-cartoon font-bold text-lg sm:text-xl text-amber-950">
+                🧾 Lançamentos Extras / Gastos Avulsos
+              </h2>
+              <p class="text-xs font-bold text-amber-900/75">
+                Gastos do dia a dia fora das 5 fases principais
+              </p>
+            </div>
+            <button
+              id="btnAddExpenseItem"
+              type="button"
+              class="cartoon-btn px-3 py-1.5 rounded-xl bg-amber-300 font-cartoon font-bold text-xs sm:text-sm shrink-0"
+            >
+              + Gasto Avulso
+            </button>
+          </div>
+
+          <div id="expensesList" class="space-y-2 mt-3 max-h-64 overflow-y-auto pr-1">
+            <!-- Itens de gastos avulsos renderizados via JS -->
+          </div>
+        </div>
+
+        <div class="mt-4 pt-3 border-t-2 border-amber-950/15 flex items-center justify-between text-xs sm:text-sm font-extrabold text-amber-950">
+          <span id="expensesCountLabel">1 lançamento avulso</span>
+          <span id="expensesTotalBadge" class="font-cartoon text-base text-rose-700">- R$ 397,50</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- BARRA DE RESUMO RÁPIDO DO CASAL + BACKUP JSON -->
+    <footer class="bg-white/90 backdrop-blur-md rounded-3xl cartoon-outline p-4 sm:p-5">
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3 pb-3 border-b-2 border-amber-950/15">
+        <div>
+          <h3 class="font-cartoon font-bold text-lg sm:text-xl text-amber-950">
+            📊 Resumo Rápido do Casal — <span id="footerMonthName">Dezembro 2026</span>
+          </h3>
+          <p id="footerFormula" class="text-xs font-bold text-amber-900/80 mt-0.5"></p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <button
+            id="btnExportBackup"
+            type="button"
+            class="cartoon-btn px-3 py-1.5 rounded-xl bg-sky-300 font-cartoon font-bold text-xs sm:text-sm"
+          >
+            ⬇️ Exportar JSON
+          </button>
+          <button
+            id="btnImportBackup"
+            type="button"
+            class="cartoon-btn px-3 py-1.5 rounded-xl bg-amber-200 font-cartoon font-bold text-xs sm:text-sm"
+          >
+            ⬆️ Restaurar JSON
+          </button>
+          <button
+            id="btnResetDefault"
+            type="button"
+            class="cartoon-btn px-3 py-1.5 rounded-xl bg-rose-200 font-cartoon font-bold text-xs sm:text-sm"
+          >
+            ↺ Resetar Teste
+          </button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 mt-3">
+        <div class="bg-amber-50 rounded-2xl p-3 border-2 border-[#2b1608]">
+          <div class="text-[11px] font-extrabold uppercase text-amber-900">Comprometido (Fases)</div>
+          <div id="statPhasesTotal" class="font-cartoon font-bold text-base sm:text-lg text-amber-950 mt-0.5">R$ 14.720,92</div>
+        </div>
+        <div class="bg-rose-50 rounded-2xl p-3 border-2 border-[#2b1608]">
+          <div class="text-[11px] font-extrabold uppercase text-rose-900">Gastos Extras</div>
+          <div id="statExtrasTotal" class="font-cartoon font-bold text-base sm:text-lg text-rose-700 mt-0.5">R$ 397,50</div>
+        </div>
+        <div class="bg-emerald-50 rounded-2xl p-3 border-2 border-[#2b1608]">
+          <div class="text-[11px] font-extrabold uppercase text-emerald-900">Já Pago no Mês</div>
+          <div id="statPaidTotal" class="font-cartoon font-bold text-base sm:text-lg text-emerald-700 mt-0.5">R$ 2.280,00</div>
+        </div>
+        <div class="bg-orange-50 rounded-2xl p-3 border-2 border-[#2b1608]">
+          <div class="text-[11px] font-extrabold uppercase text-orange-900">Falta Pagar</div>
+          <div id="statUnpaidTotal" class="font-cartoon font-bold text-base sm:text-lg text-orange-700 mt-0.5">R$ 12.440,92</div>
+        </div>
+        <div class="col-span-2 sm:col-span-1 bg-sky-50 rounded-2xl p-3 border-2 border-[#2b1608]">
+          <div class="text-[11px] font-extrabold uppercase text-sky-900">Movimentado por Cada</div>
+          <div id="statCoupleActivity" class="font-bold text-xs text-sky-950 mt-1 leading-snug">
+            Danilo: R$ 0,00<br/>Luciana: R$ 0,00
+          </div>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Toast de Feedback -->
+  <div
+    id="toastBanner"
+    class="fixed bottom-5 right-5 z-50 hidden max-w-sm bg-amber-950 text-amber-100 px-4 py-3 rounded-2xl cartoon-outline-sm font-bold text-sm items-center gap-2.5"
+  >
+    <span id="toastIcon">✨</span>
+    <span id="toastMessage">Atualizado!</span>
+  </div>
+
+  <!-- Modal Universal -->
+  <div
+    id="modalBackdrop"
+    class="fixed inset-0 z-40 hidden bg-amber-950/55 backdrop-blur-xs items-center justify-center p-3 sm:p-4"
+  >
+    <div
+      id="modalCard"
+      class="bg-[#fffdf5] w-full max-w-lg rounded-3xl cartoon-outline p-5 sm:p-6 max-h-[90vh] overflow-y-auto"
+    >
+      <div class="flex items-center justify-between gap-3 pb-3 border-b-2 border-amber-950/15">
+        <h3 id="modalTitle" class="font-cartoon font-bold text-xl sm:text-2xl text-amber-950">Título</h3>
+        <button
+          id="btnCloseModal"
+          type="button"
+          class="cartoon-btn w-9 h-9 rounded-xl bg-rose-400 text-amber-950 font-cartoon font-bold flex items-center justify-center"
+        >
+          ✕
+        </button>
+      </div>
+      <div id="modalBody" class="mt-4"></div>
+    </div>
+  </div>
+
+  <!-- Script Principal com Suporte Opcional ao Firebase Firestore em Tempo Real -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getAuth, signInAnonymously, signInWithCustomToken, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import { getFirestore, doc, getDoc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    /**
+     * BATALHA DO ORÇAMENTO — MÊS A MÊS (VERSÃO CASAL: DANILO & LUCIANA)
+     */
+    const STORAGE_KEY = 'batalha_orcamento_casal_v2';
+    const ROOM_META_KEY = 'batalha_orcamento_room_meta_v2';
+
+    const brlFormatter = new Intl.NumberFormat('pt-BR', {
+      style: 'currency',
+      currency: 'BRL',
+      minimumFractionDigits: 2,
+      maximumFractionDigits: 2
+    });
+
+    function formatBRL(value) {
+      return brlFormatter.format(Number(value) || 0);
+    }
+
+    function parseBRLInput(raw) {
+      if (typeof raw === 'number') return isFinite(raw) ? raw : 0;
+      if (!raw) return 0;
+      const cleaned = String(raw)
+        .replace(/[R$\s]/g, '')
+        .replace(/\.(?=\d{3}(?:,|$))/g, '')
+        .replace(',', '.');
+      const parsed = parseFloat(cleaned);
+      return isFinite(parsed) ? parsed : 0;
+    }
+
+    function escapeHTML(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+
+    function todayISO() {
+      const d = new Date();
+      return `${String(d.getDate()).padStart(2, '0')}/${String(d.getMonth() + 1).padStart(2, '0')}/${d.getFullYear()}`;
+    }
+
+    // Efeitos sonoros leves com Web Audio API (sem URLs externas)
+    let audioCtx = null;
+    function playSound(type = 'pop') {
+      if (!appState.soundEnabled) return;
+      try {
+        if (!audioCtx) {
+          const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+          if (!AudioContextClass) return;
+          audioCtx = new AudioContextClass();
+        }
+        if (audioCtx.state === 'suspended') {
+          audioCtx.resume();
+        }
+        const now = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+
+        if (type === 'paid') {
+          // Fanfarra curta de fase paga
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(523.25, now);
+          osc.frequency.setValueAtTime(659.25, now + 0.08);
+          osc.frequency.setValueAtTime(783.99, now + 0.16);
+          gain.gain.setValueAtTime(0.14, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.36);
+          osc.start(now);
+          osc.stop(now + 0.37);
+        } else {
+          // Pop cartunesco
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(420, now);
+          osc.frequency.exponentialRampToValueAtTime(640, now + 0.09);
+          gain.gain.setValueAtTime(0.1, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.11);
+          osc.start(now);
+          osc.stop(now + 0.12);
+        }
+      } catch (e) {
+        // Ignora bloqueio de áudio se ocorrer
+      }
+    }
+
+    // Estado inicial fiel à imagem (Total Ouro R$ 19.196,50 | Fases R$ 14.720,92 | Ajuste R$ 397,50 -> Saldo Livre R$ 4.078,08)
+    function createInitialMonth(label = 'Dezembro 2026') {
+      return {
+        label,
+        incomes: [
+          { id: 'inc-1', member: 'Danilo', description: 'Salário / Receita Principal', amount: 11500.00, date: '05/12/2026' },
+          { id: 'inc-2', member: 'Luciana', description: 'Salário / Receita Principal', amount: 7696.50, date: '05/12/2026' }
+        ],
+        phases: [
+          {
+            id: 'fase-1',
+            orderLabel: 'Fase 1',
+            title: 'Prestação Casa (POUPEX)',
+            amount: 1838.37,
+            status: 'PENDENTE',
+            progress: 0,
+            icon: 'house-shield',
+            theme: 'pink',
+            warningBadge: '',
+            updatedBy: 'Danilo'
+          },
+          {
+            id: 'fase-2',
+            orderLabel: 'Fase 2',
+            title: 'Fatura Cartão Itaú',
+            amount: 7075.77,
+            status: 'PENDENTE',
+            progress: 0,
+            icon: 'crying-angry',
+            theme: 'pink',
+            warningBadge: 'MUITA GRANA! CUIDADO!',
+            updatedBy: 'Luciana'
+          },
+          {
+            id: 'fase-3',
+            orderLabel: 'Fase 3',
+            title: 'Acordo Murilo',
+            amount: 2280.00,
+            status: 'PAGO!',
+            progress: 100,
+            icon: 'handshake',
+            theme: 'blue',
+            warningBadge: '',
+            updatedBy: 'Danilo',
+            showKidRunner: true
+          },
+          {
+            id: 'fase-4',
+            orderLabel: 'Fase 4',
+            title: 'Contas Fixas + Escola (Dandara)',
+            amount: 2526.78,
+            status: 'PENDENTE',
+            progress: 35,
+            icon: 'school',
+            theme: 'orange',
+            warningBadge: '',
+            updatedBy: 'Luciana'
+          },
+          {
+            id: 'fase-5',
+            orderLabel: 'Fase 5',
+            title: 'Meta Reserva de Emergência',
+            amount: 1000.00,
+            status: 'META EM ANDAMENTO',
+            progress: 55,
+            icon: 'piggy',
+            theme: 'gold',
+            warningBadge: '',
+            updatedBy: 'Danilo'
+          }
+        ],
+        extras: [
+          {
+            id: 'ext-1',
+            member: 'Danilo',
+            description: 'Ajuste / Gastos Avulsos',
+            amount: 397.50,
+            date: '03/12/2026'
+          }
+        ]
+      };
+    }
+
+    function createDefaultData() {
+      return {
+        activeMonthId: '2026-12',
+        months: {
+          '2026-12': createInitialMonth('Dezembro 2026')
+        },
+        updatedAt: Date.now()
+      };
+    }
+
+    // Metadados locais do usuário/sala
+    let roomMeta = {
+      actor: 'Danilo',
+      roomCode: 'CASA42',
+      syncMode: 'local', // 'local' | 'cloud'
+      memberSlot: '1/2'
+    };
+
+    try {
+      const savedMeta = JSON.parse(localStorage.getItem(ROOM_META_KEY) || 'null');
+      if (savedMeta) roomMeta = { ...roomMeta, ...savedMeta };
+    } catch (e) {}
+
+    let appState = {
+      soundEnabled: true,
+      data: loadLocalData()
+    };
+
+    function loadLocalData() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return createDefaultData();
+        const parsed = JSON.parse(raw);
+        if (!parsed || !parsed.months || !Object.keys(parsed.months).length) {
+          return createDefaultData();
+        }
+        if (!parsed.activeMonthId || !parsed.months[parsed.activeMonthId]) {
+          parsed.activeMonthId = Object.keys(parsed.months)[0];
+        }
+        return parsed;
+      } catch (e) {
+        return createDefaultData();
+      }
+    }
+
+    function saveRoomMeta() {
+      try {
+        localStorage.setItem(ROOM_META_KEY, JSON.stringify(roomMeta));
+      } catch (e) {}
+    }
+
+    // Firebase Setup (funciona automaticamente se __firebase_config estiver presente ou via config personalizada)
+    let db = null;
+    let auth = null;
+    let currentUser = null;
+    let unsubscribeRoom = null;
+    let isApplyingRemote = false;
+
+    const appId = typeof __app_id !== 'undefined' ? __app_id : 'batalha-orcamento-casal';
+
+    async function initFirebaseIfAvailable(customConfig = null) {
+      try {
+        const rawConfig = customConfig || (typeof __firebase_config !== 'undefined' ? __firebase_config : null);
+        if (!rawConfig) return false;
+        const firebaseConfig = typeof rawConfig === 'string' ? JSON.parse(rawConfig) : rawConfig;
+        if (!firebaseConfig || !firebaseConfig.apiKey) return false;
+
+        const app = initializeApp(firebaseConfig);
+        auth = getAuth(app);
+        db = getFirestore(app);
+
+        if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+          await signInWithCustomToken(auth, __initial_auth_token);
+        } else {
+          await signInAnonymously(auth);
+        }
+
+        await new Promise((resolve) => {
+          const unsub = onAuthStateChanged(auth, (user) => {
+            currentUser = user;
+            unsub();
+            resolve();
+          });
+        });
+
+        return Boolean(currentUser && db);
+      } catch (err) {
+        console.warn('Firebase indisponível, seguindo em modo local:', err);
+        return false;
+      }
+    }
+
+    function getCoupleRoomRef(code) {
+      const cleanCode = String(code || 'CASA42').trim().toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 6) || 'CASA42';
+      return doc(db, 'artifacts', appId, 'public', 'data', 'couple_rooms', cleanCode);
+    }
+
+    async function connectCoupleRoom(code, pushLocalIfEmpty = true) {
+      const cleanCode = String(code || 'CASA42').trim().toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 6) || 'CASA42';
+      roomMeta.roomCode = cleanCode;
+
+      if (!db || !currentUser) {
+        roomMeta.syncMode = 'local';
+        saveRoomMeta();
+        renderAll();
+        return false;
+      }
+
+      if (unsubscribeRoom) {
+        unsubscribeRoom();
+        unsubscribeRoom = null;
+      }
+
+      const roomRef = getCoupleRoomRef(cleanCode);
+
+      try {
+        const snap = await getDoc(roomRef);
+        if (!snap.exists() && pushLocalIfEmpty) {
+          await setDoc(roomRef, {
+            roomCode: cleanCode,
+            members: {
+              [currentUser.uid]: { name: roomMeta.actor, joinedAt: Date.now() }
+            },
+            budgetJson: JSON.stringify(appState.data),
+            updatedAt: Date.now(),
+            updatedBy: roomMeta.actor
+          });
+        } else if (snap.exists()) {
+          const remote = snap.data();
+          const members = remote.members || {};
+          const memberIds = Object.keys(members);
+
+          // Máximo 2 membros na Sala do Casal
+          if (!members[currentUser.uid] && memberIds.length >= 2) {
+            showToast('Esta Sala do Casal já está cheia (2/2 vagas)!', '🔒');
+            roomMeta.syncMode = 'local';
+            saveRoomMeta();
+            renderAll();
+            return false;
+          }
+
+          members[currentUser.uid] = { name: roomMeta.actor, joinedAt: Date.now() };
+          await setDoc(roomRef, { ...remote, members }, { merge: true });
+        }
+
+        roomMeta.syncMode = 'cloud';
+        saveRoomMeta();
+
+        unsubscribeRoom = onSnapshot(
+          roomRef,
+          (docSnap) => {
+            if (!docSnap.exists()) return;
+            const remoteData = docSnap.data();
+            const membersCount = Object.keys(remoteData.members || {}).length;
+            roomMeta.memberSlot = `${Math.min(2, Math.max(1, membersCount))}/2`;
+
+            if (remoteData.budgetJson) {
+              try {
+                const parsed = JSON.parse(remoteData.budgetJson);
+                if (parsed && parsed.months && (!appState.data.updatedAt || (remoteData.updatedAt || 0) >= appState.data.updatedAt)) {
+                  isApplyingRemote = true;
+                  appState.data = parsed;
+                  localStorage.setItem(STORAGE_KEY, JSON.stringify(appState.data));
+                  renderAll();
+                  isApplyingRemote = false;
+                }
+              } catch (e) {}
+            } else {
+              renderAll();
+            }
+          },
+          (error) => {
+            console.error('Erro no listener da Sala do Casal:', error);
+            roomMeta.syncMode = 'local';
+            renderAll();
+          }
+        );
+
+        renderAll();
+        return true;
+      } catch (err) {
+        console.error('Erro ao conectar Sala do Casal:', err);
+        roomMeta.syncMode = 'local';
+        saveRoomMeta();
+        renderAll();
+        return false;
+      }
+    }
+
+    async function persistData(toastMsg = null) {
+      appState.data.updatedAt = Date.now();
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState.data));
+      } catch (e) {}
+
+      if (toastMsg) showToast(toastMsg, '✨');
+
+      if (!isApplyingRemote && roomMeta.syncMode === 'cloud' && db && currentUser) {
+        try {
+          const roomRef = getCoupleRoomRef(roomMeta.roomCode);
+          await setDoc(
+            roomRef,
+            {
+              roomCode: roomMeta.roomCode,
+              budgetJson: JSON.stringify(appState.data),
+              updatedAt: appState.data.updatedAt,
+              updatedBy: roomMeta.actor
+            },
+            { merge: true }
+          );
+        } catch (err) {
+          console.error('Erro ao sincronizar na nuvem:', err);
+        }
+      }
+    }
+
+    function getCurrentMonth() {
+      return appState.data.months[appState.data.activeMonthId];
+    }
+
+    // Toast visual
+    let toastTimer = null;
+    function showToast(msg, icon = '✨') {
+      const banner = document.getElementById('toastBanner');
+      document.getElementById('toastIcon').textContent = icon;
+      document.getElementById('toastMessage').textContent = msg;
+      banner.classList.remove('hidden');
+      banner.classList.add('flex');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        banner.classList.add('hidden');
+        banner.classList.remove('flex');
+      }, 2800);
+    }
+
+    // Modal
+    const modalBackdrop = document.getElementById('modalBackdrop');
+    const modalTitle = document.getElementById('modalTitle');
+    const modalBody = document.getElementById('modalBody');
+
+    function openModal(title, html) {
+      modalTitle.textContent = title;
+      modalBody.innerHTML = html;
+      modalBackdrop.classList.remove('hidden');
+      modalBackdrop.classList.add('flex');
+    }
+
+    function closeModal() {
+      modalBackdrop.classList.add('hidden');
+      modalBackdrop.classList.remove('flex');
+      modalBody.innerHTML = '';
+    }
+
+    document.getElementById('btnCloseModal').addEventListener('click', closeModal);
+    modalBackdrop.addEventListener('click', (e) => {
+      if (e.target === modalBackdrop) closeModal();
+    });
+
+    // Ícones SVG cartunescos das fases
+    function renderPhaseIcon(iconKey) {
+      switch (iconKey) {
+        case 'house-shield':
+          return `
+            <svg viewBox="0 0 96 76" class="w-20 h-16">
+              <path d="M16 14L40 8L46 34C46 50 34 61 28 64C22 61 10 50 10 34L16 14Z" fill="#60a5fa" stroke="#2b1608" stroke-width="4" stroke-linejoin="round"/>
+              <path d="M28 18V54M15 32H41" stroke="#bfdbfe" stroke-width="3" stroke-linecap="round"/>
+              <path d="M40 36L64 18L88 36V66H40V36Z" fill="#fde68a" stroke="#2b1608" stroke-width="4" stroke-linejoin="round"/>
+              <path d="M35 38L64 15L93 38" stroke="#ef4444" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M35 38L64 15L93 38" stroke="#2b1608" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+              <rect x="59" y="45" width="10" height="21" rx="2" fill="#d97706" stroke="#2b1608" stroke-width="3"/>
+            </svg>`;
+        case 'crying-angry':
+          return `
+            <svg viewBox="0 0 84 84" class="w-16 h-16">
+              <circle cx="42" cy="44" r="32" fill="#f87171" stroke="#2b1608" stroke-width="4.5"/>
+              <path d="M22 29L36 36" stroke="#2b1608" stroke-width="4.5" stroke-linecap="round"/>
+              <path d="M62 29L48 36" stroke="#2b1608" stroke-width="4.5" stroke-linecap="round"/>
+              <circle cx="31" cy="42" r="4" fill="#2b1608"/>
+              <circle cx="53" cy="42" r="4" fill="#2b1608"/>
+              <path d="M27 47C23 55 23 64 28 66C32 67 34 57 31 47Z" fill="#38bdf8" stroke="#2b1608" stroke-width="2.5"/>
+              <path d="M57 47C53 55 53 64 58 66C62 67 64 57 61 47Z" fill="#38bdf8" stroke="#2b1608" stroke-width="2.5"/>
+              <path d="M32 61C36 54 48 54 52 61" stroke="#2b1608" stroke-width="4" stroke-linecap="round" fill="#991b1b"/>
+            </svg>`;
+        case 'handshake':
+          return `
+            <svg viewBox="0 0 116 74" class="w-24 h-16">
+              <path d="M8 22H32L52 38L40 52L24 44H8V22Z" fill="#f2b880" stroke="#2b1608" stroke-width="4" stroke-linejoin="round"/>
+              <path d="M12 22V44" stroke="#2563eb" stroke-width="8" stroke-linecap="round"/>
+              <path d="M106 24H82L62 40L74 54L90 45H106V24Z" fill="#eab382" stroke="#2b1608" stroke-width="4" stroke-linejoin="round"/>
+              <circle cx="78" cy="24" r="16" fill="#fde047" stroke="#2b1608" stroke-width="3.5"/>
+              <circle cx="73" cy="22" r="2.3" fill="#2b1608"/>
+              <circle cx="83" cy="22" r="2.3" fill="#2b1608"/>
+              <path d="M72 30C75 27 81 27 84 30" stroke="#2b1608" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+            </svg>`;
+        case 'school':
+          return `
+            <svg viewBox="0 0 96 76" class="w-20 h-16">
+              <line x1="48" y1="4" x2="48" y2="18" stroke="#2b1608" stroke-width="3.5"/>
+              <polygon points="48,5 64,9 48,14" fill="#ef4444" stroke="#2b1608" stroke-width="2.5" stroke-linejoin="round"/>
+              <rect x="20" y="28" width="56" height="38" rx="4" fill="#fcd34d" stroke="#2b1608" stroke-width="4"/>
+              <polygon points="15,29 48,14 81,29" fill="#d97706" stroke="#2b1608" stroke-width="4" stroke-linejoin="round"/>
+              <circle cx="48" cy="25" r="5" fill="#ffffff" stroke="#2b1608" stroke-width="2.5"/>
+              <rect x="42" y="47" width="12" height="19" fill="#92400e" stroke="#2b1608" stroke-width="3"/>
+              <rect x="27" y="36" width="9" height="9" rx="1.5" fill="#7dd3fc" stroke="#2b1608" stroke-width="2.5"/>
+              <rect x="60" y="36" width="9" height="9" rx="1.5" fill="#7dd3fc" stroke="#2b1608" stroke-width="2.5"/>
+            </svg>`;
+        case 'piggy':
+        default:
+          return `
+            <svg viewBox="0 0 96 76" class="w-20 h-16">
+              <circle cx="58" cy="12" r="7" fill="#facc15" stroke="#2b1608" stroke-width="3"/>
+              <circle cx="71" cy="18" r="6.5" fill="#fde047" stroke="#2b1608" stroke-width="3"/>
+              <ellipse cx="48" cy="46" rx="28" ry="20" fill="#f9a8d4" stroke="#2b1608" stroke-width="4"/>
+              <line x1="47" y1="26" x2="63" y2="26" stroke="#2b1608" stroke-width="3.5" stroke-linecap="round"/>
+              <polygon points="28,31 24,18 38,26" fill="#f472b6" stroke="#2b1608" stroke-width="3.5" stroke-linejoin="round"/>
+              <ellipse cx="74" cy="46" rx="6" ry="7.5" fill="#f472b6" stroke="#2b1608" stroke-width="3.5"/>
+              <circle cx="62" cy="41" r="2.8" fill="#2b1608"/>
+              <rect x="30" y="63" width="7" height="8" rx="3" fill="#f472b6" stroke="#2b1608" stroke-width="3"/>
+              <rect x="55" y="63" width="7" height="8" rx="3" fill="#f472b6" stroke="#2b1608" stroke-width="3"/>
+            </svg>`;
+      }
+    }
+
+    function renderKidRunnerSVG() {
+      return `
+        <div class="kid-hop hidden sm:flex flex-col items-center pointer-events-none select-none z-20" title="Fase paga!">
+          <svg viewBox="0 0 64 68" class="w-14 h-14 drop-shadow">
+            <path d="M18 22C18 11 46 11 46 22C46 25 44 27 44 27H20C20 27 18 25 18 22Z" fill="#5c2d0c" stroke="#2b1608" stroke-width="3.2"/>
+            <circle cx="32" cy="24" r="12" fill="#fed7aa" stroke="#2b1608" stroke-width="3.2"/>
+            <circle cx="28" cy="23" r="2" fill="#2b1608"/>
+            <circle cx="36" cy="23" r="2" fill="#2b1608"/>
+            <path d="M28 28C30 31 34 31 36 28" stroke="#2b1608" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+            <path d="M22 36H42L45 50H19L22 36Z" fill="#3b82f6" stroke="#2b1608" stroke-width="3.2" stroke-linejoin="round"/>
+            <path d="M22 39L11 30" stroke="#fed7aa" stroke-width="4.5" stroke-linecap="round"/>
+            <path d="M22 39L11 30" stroke="#2b1608" stroke-width="2.2" stroke-linecap="round"/>
+            <path d="M42 39L53 29" stroke="#fed7aa" stroke-width="4.5" stroke-linecap="round"/>
+            <path d="M42 39L53 29" stroke="#2b1608" stroke-width="2.2" stroke-linecap="round"/>
+            <path d="M27 50L19 62" stroke="#1e3a8a" stroke-width="5" stroke-linecap="round"/>
+            <path d="M37 50L46 61" stroke="#1e3a8a" stroke-width="5" stroke-linecap="round"/>
+          </svg>
+        </div>`;
+    }
+
+    function getPhaseVisuals(phase) {
+      const isPaid = phase.status === 'PAGO!';
+      const isProgress = phase.status === 'EM ANDAMENTO' || phase.status === 'META EM ANDAMENTO';
+      const pct = isPaid ? 100 : Math.min(100, Math.max(0, Number(phase.progress) || 0));
+
+      if (isPaid) {
+        return {
+          cardBg: 'bg-gradient-to-b from-sky-100 via-cyan-50 to-white',
+          cardBorder: 'border-[#2b1608] ring-4 ring-emerald-400/50',
+          barBg: 'bg-emerald-950/15',
+          barFillClass: 'bg-gradient-to-r from-emerald-400 via-green-400 to-lime-300',
+          barWidth: '100%',
+          connectorColor: '#22c55e',
+          badgeHTML: `
+            <button data-toggle-status="${escapeHTML(phase.id)}" type="button"
+              class="pill-paid px-5 py-1.5 rounded-full text-lg sm:text-xl tracking-wide cursor-pointer">
+              ✨ PAGO! ✨
+            </button>`
+        };
+      }
+
+      if (isProgress) {
+        const isGold = phase.theme === 'gold' || phase.status === 'META EM ANDAMENTO';
+        const label = phase.status === 'META EM ANDAMENTO' ? 'META EM<br/>ANDAMENTO' : 'EM<br/>ANDAMENTO';
+        return {
+          cardBg: isGold
+            ? 'bg-gradient-to-b from-amber-50 via-yellow-50/80 to-white'
+            : 'bg-gradient-to-b from-orange-50 via-amber-50/70 to-white',
+          cardBorder: 'border-[#2b1608]',
+          barBg: 'bg-amber-950/15',
+          barFillClass: isGold
+            ? 'bg-gradient-to-r from-amber-400 to-yellow-300'
+            : 'bg-gradient-to-r from-orange-500 to-amber-400',
+          barWidth: `${Math.max(15, pct)}%`,
+          connectorColor: '#eab308',
+          badgeHTML: `
+            <button data-toggle-status="${escapeHTML(phase.id)}" type="button"
+              class="pill-goal px-4 py-1.5 rounded-full text-xs sm:text-sm tracking-wide cursor-pointer leading-tight">
+              ${label}
+            </button>`
+        };
+      }
+
+      const warnBadge = phase.warningBadge
+        ? `<button data-toggle-status="${escapeHTML(phase.id)}" type="button"
+             class="jagged-badge-warn px-3 py-1 rounded-xl text-xs leading-tight cursor-pointer mt-1">
+             ${escapeHTML(phase.warningBadge)}
+           </button>`
+        : '';
+
+      return {
+        cardBg: phase.theme === 'orange'
+          ? 'bg-gradient-to-b from-orange-50 via-amber-50/60 to-white'
+          : 'bg-gradient-to-b from-rose-50 via-red-50/55 to-white',
+        cardBorder: 'border-[#2b1608]',
+        barBg: phase.theme === 'orange' ? 'bg-amber-950/20' : 'bg-red-950/75',
+        barFillClass: 'bg-gradient-to-r from-orange-500 to-amber-400',
+        barWidth: `${pct}%`,
+        connectorColor: phase.id === 'fase-2' ? '#22c55e' : '#ef4444',
+        badgeHTML: `
+          <div class="flex flex-col items-center">
+            <button data-toggle-status="${escapeHTML(phase.id)}" type="button"
+              class="jagged-badge-red px-4 py-1.5 rounded-xl text-sm sm:text-base tracking-wide cursor-pointer">
+              PENDENTE
+            </button>
+            ${warnBadge}
+          </div>`
+      };
+    }
+
+    // Cálculo consolidado do mês
+    function computeMonthMetrics(month) {
+      const incomes = Array.isArray(month.incomes) ? month.incomes : [];
+      const phases = Array.isArray(month.phases) ? month.phases : [];
+      const extras = Array.isArray(month.extras) ? month.extras : [];
+
+      const totalGold = incomes.reduce((s, i) => s + (Number(i.amount) || 0), 0);
+      const daniloIncome = incomes.filter(i => i.member === 'Danilo').reduce((s, i) => s + (Number(i.amount) || 0), 0);
+      const lucianaIncome = incomes.filter(i => i.member === 'Luciana').reduce((s, i) => s + (Number(i.amount) || 0), 0);
+
+      const phasesTotal = phases.reduce((s, p) => s + (Number(p.amount) || 0), 0);
+      const paidTotal = phases.filter(p => p.status === 'PAGO!').reduce((s, p) => s + (Number(p.amount) || 0), 0);
+      const unpaidTotal = phases.filter(p => p.status !== 'PAGO!').reduce((s, p) => s + (Number(p.amount) || 0), 0);
+
+      const extrasTotal = extras.reduce((s, e) => s + (Number(e.amount) || 0), 0);
+      const freeBalance = totalGold - phasesTotal - extrasTotal;
+
+      const committed = phasesTotal + extrasTotal;
+      const usagePercent = totalGold > 0 ? Math.min(100, Math.max(0, (committed / totalGold) * 100)) : 0;
+
+      // Quanto cada um lançou/pagou
+      const daniloPaidOrExtra =
+        phases.filter(p => p.status === 'PAGO!' && p.updatedBy === 'Danilo').reduce((s, p) => s + (Number(p.amount) || 0), 0) +
+        extras.filter(e => e.member === 'Danilo').reduce((s, e) => s + (Number(e.amount) || 0), 0);
+
+      const lucianaPaidOrExtra =
+        phases.filter(p => p.status === 'PAGO!' && p.updatedBy === 'Luciana').reduce((s, p) => s + (Number(p.amount) || 0), 0) +
+        extras.filter(e => e.member === 'Luciana').reduce((s, e) => s + (Number(e.amount) || 0), 0);
+
+      return {
+        totalGold,
+        daniloIncome,
+        lucianaIncome,
+        phasesTotal,
+        paidTotal,
+        unpaidTotal,
+        extrasTotal,
+        freeBalance,
+        committed,
+        usagePercent,
+        daniloPaidOrExtra,
+        lucianaPaidOrExtra
+      };
+    }
+
+    // Renderização Geral
+    function renderAll() {
+      const month = getCurrentMonth();
+      const m = computeMonthMetrics(month);
+
+      // Seletor de meses
+      const monthSelect = document.getElementById('monthSelect');
+      monthSelect.innerHTML = Object.keys(appState.data.months)
+        .map(id => `<option value="${escapeHTML(id)}" ${id === appState.data.activeMonthId ? 'selected' : ''}>${escapeHTML(appState.data.months[id].label)}</option>`)
+        .join('');
+
+      // Botões de quem está jogando agora
+      const btnDanilo = document.getElementById('btnActorDanilo');
+      const btnLuciana = document.getElementById('btnActorLuciana');
+      if (roomMeta.actor === 'Danilo') {
+        btnDanilo.className = 'cartoon-btn py-1.5 px-2.5 rounded-xl font-cartoon font-bold text-xs sm:text-sm flex items-center justify-center gap-1 bg-sky-400 text-amber-950';
+        btnLuciana.className = 'cartoon-btn py-1.5 px-2.5 rounded-xl font-cartoon font-bold text-xs sm:text-sm flex items-center justify-center gap-1 bg-white text-amber-950 opacity-80';
+      } else {
+        btnLuciana.className = 'cartoon-btn py-1.5 px-2.5 rounded-xl font-cartoon font-bold text-xs sm:text-sm flex items-center justify-center gap-1 bg-pink-400 text-amber-950';
+        btnDanilo.className = 'cartoon-btn py-1.5 px-2.5 rounded-xl font-cartoon font-bold text-xs sm:text-sm flex items-center justify-center gap-1 bg-white text-amber-950 opacity-80';
+      }
+
+      // Status Sala do Casal
+      const syncDot = document.getElementById('syncDot');
+      const roomTitle = document.getElementById('roomStatusTitle');
+      const roomSub = document.getElementById('roomSubStatus');
+      if (roomMeta.syncMode === 'cloud') {
+        syncDot.className = 'w-2.5 h-2.5 rounded-full bg-emerald-500 inline-block shrink-0 animate-pulse';
+        roomTitle.textContent = `Sala do Casal (${roomMeta.memberSlot} vagas)`;
+        roomSub.innerHTML = `Online em tempo real • Código: <span class="font-black text-emerald-800">${escapeHTML(roomMeta.roomCode)}</span>`;
+      } else {
+        syncDot.className = 'w-2.5 h-2.5 rounded-full bg-amber-500 inline-block shrink-0';
+        roomTitle.textContent = `Sala do Casal (2/2 vagas)`;
+        roomSub.innerHTML = `Teste Local Instantâneo • Código: <span class="font-black">${escapeHTML(roomMeta.roomCode)}</span>`;
+      }
+
+      // Baú de Ouro e Saldo Livre
+      document.getElementById('btnTotalGoldClick').textContent = formatBRL(m.totalGold);
+      document.getElementById('goldBarFill').style.width = `${m.usagePercent.toFixed(1)}%`;
+      document.getElementById('coupleIncomeSplitLabel').textContent = `Danilo ${formatBRL(m.daniloIncome)} + Luciana ${formatBRL(m.lucianaIncome)}`;
+      document.getElementById('goldUsagePercent').textContent = `${m.usagePercent.toFixed(0)}% usado`;
+
+      const freeEl = document.getElementById('freeBalanceDisplay');
+      freeEl.textContent = formatBRL(m.freeBalance);
+      freeEl.className = `font-cartoon font-bold text-2xl sm:text-3xl truncate ${m.freeBalance >= 0 ? 'text-emerald-700' : 'text-rose-600'}`;
+
+      // Trilha das Fases
+      const phasesGrid = document.getElementById('phasesGrid');
+      phasesGrid.innerHTML = month.phases
+        .map((phase, idx) => {
+          const vis = getPhaseVisuals(phase);
+          const showKid = phase.showKidRunner || phase.id === 'fase-3';
+          const actorBadgeColor = phase.updatedBy === 'Luciana' ? 'bg-pink-200' : 'bg-sky-200';
+
+          return `
+            <div class="phase-grid-item relative flex flex-col items-center">
+              ${showKid ? `<div class="sm:absolute sm:-top-12 sm:right-1 z-20 mb-1 sm:mb-0">${renderKidRunnerSVG()}</div>` : ''}
+
+              <div class="-mb-5 z-10 flex items-center justify-center">
+                ${renderPhaseIcon(phase.icon)}
+              </div>
+
+              <article
+                style="--connector-color: ${vis.connectorColor};"
+                class="phase-connector relative w-full flex-1 rounded-3xl ${vis.cardBg} border-4 ${vis.cardBorder} shadow-[0_7px_0_#2b1608] pt-6 pb-4 px-3 flex flex-col justify-between text-center"
+              >
+                <div>
+                  <div class="flex items-center justify-between gap-1 mb-1">
+                    <span class="text-[11px] font-extrabold px-2 py-0.5 rounded-full ${actorBadgeColor} border border-[#2b1608]">
+                      ${phase.updatedBy === 'Luciana' ? '👩🏽 Luciana' : '👨🏽 Danilo'}
+                    </span>
+                    <div class="flex items-center gap-1">
+                      <button
+                        type="button"
+                        data-edit-phase="${escapeHTML(phase.id)}"
+                        class="cartoon-btn w-7 h-7 rounded-lg bg-amber-200 text-xs font-bold flex items-center justify-center"
+                        title="Editar fase"
+                      >
+                        ✏️
+                      </button>
+                      ${
+                        month.phases.length > 1
+                          ? `<button
+                              type="button"
+                              data-delete-phase="${escapeHTML(phase.id)}"
+                              class="cartoon-btn w-7 h-7 rounded-lg bg-rose-200 text-xs font-bold flex items-center justify-center"
+                              title="Remover fase"
+                            >
+                              🗑️
+                            </button>`
+                          : ''
+                      }
+                    </div>
+                  </div>
+
+                  <h2 class="font-cartoon font-bold text-lg sm:text-xl text-amber-950 leading-tight">
+                    ${escapeHTML(phase.orderLabel || `Fase ${idx + 1}`)}
+                  </h2>
+                  <p class="font-extrabold text-sm text-amber-950/90 leading-snug mt-0.5 min-h-[2.4rem] flex items-center justify-center">
+                    ${escapeHTML(phase.title)}
+                  </p>
+
+                  <button
+                    type="button"
+                    data-edit-phase="${escapeHTML(phase.id)}"
+                    class="w-full mt-1 font-cartoon font-bold text-xl sm:text-2xl text-amber-950 hover:text-amber-700 transition cursor-pointer"
+                    title="Clique para editar valor e progresso"
+                  >
+                    ${formatBRL(phase.amount)}
+                  </button>
+                </div>
+
+                <!-- Barra interna de progresso da fase -->
+                <div class="mt-2.5 mb-2 w-full h-5 rounded-full ${vis.barBg} p-0.5 border-2 border-[#2b1608] overflow-hidden">
+                  <div class="h-full rounded-full transition-all duration-500 ${vis.barFillClass}" style="width: ${vis.barWidth};"></div>
+                </div>
+
+                <!-- Botão/Selo de status -->
+                <div class="mt-1 flex justify-center">
+                  ${vis.badgeHTML}
+                </div>
+              </article>
+            </div>`;
+        })
+        .join('');
+
+      // Lista de Entradas do Casal
+      const incomesList = document.getElementById('incomesList');
+      incomesList.innerHTML = month.incomes.length
+        ? month.incomes
+            .map(inc => {
+              const isLuciana = inc.member === 'Luciana';
+              return `
+                <div class="flex items-center justify-between gap-2 bg-emerald-50/75 rounded-2xl px-3 py-2 border-2 border-[#2b1608]">
+                  <div class="min-w-0">
+                    <div class="flex items-center gap-1.5 flex-wrap">
+                      <span class="text-[11px] font-extrabold px-2 py-0.5 rounded-full border border-[#2b1608] ${isLuciana ? 'bg-pink-200' : 'bg-sky-200'}">
+                        ${isLuciana ? '👩🏽 Luciana' : '👨🏽 Danilo'}
+                      </span>
+                      <span class="font-extrabold text-xs sm:text-sm text-amber-950 truncate">${escapeHTML(inc.description)}</span>
+                    </div>
+                    <div class="text-[11px] font-bold text-amber-900/70 mt-0.5">${escapeHTML(inc.date || '')}</div>
+                  </div>
+                  <div class="flex items-center gap-1.5 shrink-0">
+                    <span class="font-cartoon font-bold text-sm sm:text-base text-emerald-700">+ ${formatBRL(inc.amount)}</span>
+                    <button
+                      type="button"
+                      data-edit-income="${escapeHTML(inc.id)}"
+                      class="cartoon-btn w-7 h-7 rounded-lg bg-amber-200 text-xs font-bold flex items-center justify-center"
+                      title="Editar entrada"
+                    >
+                      ✏️
+                    </button>
+                    <button
+                      type="button"
+                      data-delete-income="${escapeHTML(inc.id)}"
+                      class="cartoon-btn w-7 h-7 rounded-lg bg-rose-200 text-xs font-bold flex items-center justify-center"
+                      title="Excluir entrada"
+                    >
+                      ✕
+                    </button>
+                  </div>
+                </div>`;
+            })
+            .join('')
+        : `<div class="text-xs font-bold text-amber-900/70 bg-amber-50 rounded-2xl p-3 text-center border border-dashed border-amber-950/30">Nenhuma entrada lançada ainda.</div>`;
+
+      document.getElementById('incomesByMemberSummary').textContent =
+        `Danilo: ${formatBRL(m.daniloIncome)} • Luciana: ${formatBRL(m.lucianaIncome)}`;
+      document.getElementById('incomesTotalBadge').textContent = formatBRL(m.totalGold);
+
+      // Lista de Lançamentos Extras / Gastos Avulsos
+      const expensesList = document.getElementById('expensesList');
+      expensesList.innerHTML = month.extras.length
+        ? month.extras
+            .map(ext => {
+              const isLuciana = ext.member === 'Luciana';
+              return `
+                <div class="flex items-center justify-between gap-2 bg-rose-50/75 rounded-2xl px-3 py-2 border-2 border-[#2b1608]">
+                  <div class="min-w-0">
+                    <div class="flex items-center gap-1.5 flex-wrap">
+                      <span class="text-[11px] font-extrabold px-2 py-0.5 rounded-full border border-[#2b1608] ${isLuciana ? 'bg-pink-200' : 'bg-sky-200'}">
+                        ${isLuciana ? '👩🏽 Luciana' : '👨🏽 Danilo'}
+                      </span>
+                      <span class="font-extrabold text-xs sm:text-sm text-amber-950 truncate">${escapeHTML(ext.description)}</span>
+                    </div>
+                    <div class="text-[11px] font-bold text-amber-900/70 mt-0.5">${escapeHTML(ext.date || '')}</div>
+                  </div>
+                  <div class="flex items-center gap-1.5 shrink-0">
+                    <span class="font-cartoon font-bold text-sm sm:text-base text-rose-700">- ${formatBRL(ext.amount)}</span>
+                    <button
+                      type="button"
+                      data-delete-extra="${escapeHTML(ext.id)}"
+                      class="cartoon-btn w-7 h-7 rounded-lg bg-rose-200 text-xs font-bold flex items-center justify-center"
+                      title="Excluir gasto avulso"
+                    >
+                      ✕
+                    </button>
+                  </div>
+                </div>`;
+            })
+            .join('')
+        : `<div class="text-xs font-bold text-amber-900/70 bg-amber-50 rounded-2xl p-3 text-center border border-dashed border-amber-950/30">Nenhum gasto avulso fora das 5 fases.</div>`;
+
+      document.getElementById('expensesCountLabel').textContent =
+        `${month.extras.length} ${month.extras.length === 1 ? 'lançamento avulso' : 'lançamentos avulsos'}`;
+      document.getElementById('expensesTotalBadge').textContent = `- ${formatBRL(m.extrasTotal)}`;
+
+      // Resumo Rápido no Rodapé
+      document.getElementById('footerMonthName').textContent = month.label;
+      document.getElementById('footerFormula').textContent =
+        `Ouro (${formatBRL(m.totalGold)}) − 5 Fases (${formatBRL(m.phasesTotal)}) − Extras (${formatBRL(m.extrasTotal)}) = Saldo Livre (${formatBRL(m.freeBalance)})`;
+
+      document.getElementById('statPhasesTotal').textContent = formatBRL(m.phasesTotal);
+      document.getElementById('statExtrasTotal').textContent = formatBRL(m.extrasTotal);
+      document.getElementById('statPaidTotal').textContent = formatBRL(m.paidTotal);
+      document.getElementById('statUnpaidTotal').textContent = formatBRL(m.unpaidTotal);
+      document.getElementById('statCoupleActivity').innerHTML =
+        `👨🏽 Danilo: ${formatBRL(m.daniloPaidOrExtra)}<br/>👩🏽 Luciana: ${formatBRL(m.lucianaPaidOrExtra)}`;
+    }
+
+    // Alternar status da fase
+    function togglePhaseStatus(phaseId) {
+      const month = getCurrentMonth();
+      const phase = month.phases.find(p => p.id === phaseId);
+      if (!phase) return;
+
+      const isGoalPhase = phase.icon === 'piggy' || phase.status === 'META EM ANDAMENTO';
+      const cycle = isGoalPhase
+        ? ['PENDENTE', 'META EM ANDAMENTO', 'PAGO!']
+        : ['PENDENTE', 'EM ANDAMENTO', 'PAGO!'];
+
+      const nextIdx = (cycle.indexOf(phase.status) + 1) % cycle.length;
+      phase.status = cycle[nextIdx];
+      phase.updatedBy = roomMeta.actor;
+
+      if (phase.status === 'PAGO!') {
+        phase.progress = 100;
+        phase.warningBadge = '';
+        playSound('paid');
+      } else if (phase.status === 'EM ANDAMENTO' || phase.status === 'META EM ANDAMENTO') {
+        if (!phase.progress || phase.progress >= 100) phase.progress = 50;
+        playSound('pop');
+      } else {
+        phase.progress = 0;
+        playSound('pop');
+      }
+
+      persistData(`${roomMeta.actor} marcou "${phase.title}" como ${phase.status}`);
+      renderAll();
+    }
+
+    // Modal: Editar ou Criar Fase
+    function openPhaseModal(existing = null) {
+      const month = getCurrentMonth();
+      const isEdit = Boolean(existing);
+      const nextNum = month.phases.length + 1;
+      const item = existing || {
+        id: `fase-${Date.now()}`,
+        orderLabel: `Fase ${nextNum}`,
+        title: '',
+        amount: 0,
+        status: 'PENDENTE',
+        progress: 0,
+        icon: 'piggy',
+        theme: 'pink',
+        warningBadge: '',
+        updatedBy: roomMeta.actor
+      };
+
+      openModal(
+        isEdit ? `Editar ${item.orderLabel}` : 'Adicionar Nova Fase',
+        `
+        <form id="formPhase" class="space-y-3.5">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-extrabold text-amber-950 mb-1">Número / Rótulo</label>
+              <input name="orderLabel" type="text" required value="${escapeHTML(item.orderLabel)}"
+                class="w-full rounded-xl border-2 border-[#2b1608] px-3 py-2 font-bold text-sm bg-white" />
+            </div>
+            <div>
+              <label class="block text-xs font-extrabold text-amber-950 mb-1">Valor (R$)</label>
+              <input name="amount" type="text" inputmode="decimal" required value="${Number(item.amount || 0).toFixed(2).replace('.', ',')}"
+                class="w-full rounded-xl border-2 border-[#2b1608] px-3 py-2 font-cartoon font-bold text-base bg-white" />
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-extrabold text-amber-950 mb-1">Nome da Fase / Conta</label>
+            <input name="title" type="text" required placeholder="Ex.: Prestação Casa, Fatura Cartão..." value="${escapeHTML(item.title)}"
+              class="w-full rounded-xl border-2 border-[#2b1608] px-3 py-2 font-bold text-sm bg-white" />
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-extrabold text-amber-950 mb-1">Status</label>
+              <select name="status" class="w-full rounded-xl border-2 border-[#2b1608] px-3 py-2 font-bold text-sm bg-white">
+                <option value="PENDENTE" ${item.status === 'PENDENTE' ? 'selected' : ''}>PENDENTE</option>
+                <option value="EM ANDAMENTO" ${item.status === 'EM ANDAMENTO' ? 'selected' : ''}>EM ANDAMENTO</option>
+                <option value="META EM ANDAMENTO" ${item.status === 'META EM ANDAMENTO' ? 'selected' : ''}>META EM ANDAMENTO</option>
+                <option value="PAGO!" ${item.status === 'PAGO!' ? 'selected' : ''}>PAGO!</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-extrabold text-amber-950 mb-1">Progresso da Barra (%)</label>
+              <input name="progress" type="number" min="0" max="100" value="${Number(item.progress) || 0}"
+                class="w-full rounded-xl border-2 border-[#2b1608] px-3 py-2 font-bold text-sm bg-white" />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-extrabold text-amber-950 mb-1">Ícone</label>
+              <select name="icon" class="w-full rounded-xl border-2 border-[#2b1608] px-3 py-2 font-bold text-sm bg-white">
+                <option value="house-shield" ${item.icon === 'house-shield' ? 'selected' : ''}>🛡️🏠 Casa & Escudo</option>
+                <option value="crying-angry" ${item.icon === 'crying-angry' ? 'selected' : ''}>😡💧 Cartão / Alerta</option>
+                <option value="handshake" ${item.icon === 'handshake' ? 'selected' : ''}>🤝 Acordo</option>
+                <option value="school" ${item.icon === 'school' ? 'selected' : ''}>🏫 Escola / Contas</option>
+                <option value="piggy" ${item.icon === 'piggy' ? 'selected' : ''}>🐷💰 Reserva / Cofrinho</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-extrabold text-amber-950 mb-1">Responsável / Atualizado por</label>
+              <select name="updatedBy" class="w-full rounded-xl border-2 border-[#2b1608] px-3 py-2 font-bold text-sm bg-white">
+                <option value="Danilo" ${item.updatedBy === 'Danilo' ? 'selected' : ''}>👨🏽 Danilo</option>
+                <option value="Luciana" ${item.updatedBy === 'Luciana' ? 'selected' : ''}>👩🏽 Luciana</option>
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-extrabold text-amber-950 mb-1">Selo de Alerta (opcional)</label>
+            <input name="warningBadge" type="text" placeholder="Ex.: MUITA GRANA! CUIDADO!" value="${escapeHTML(item.warningBadge || '')}"
+              class="w-full rounded-xl border-2 border-[#2b1608] px-3 py-2 font-bold text-sm bg-white" />
+          </div>
+
+          <div class="flex justify-end gap-2 pt-2">
+            <button type="button" id="btnCancelModalForm" class="cartoon-btn px-4 py-2 rounded-xl bg-gray-200 font-cartoon font-bold text-sm">Cancelar</button>
+            <button type="submit" class="cartoon-btn px-5 py-2 rounded-xl bg-lime-400 font-cartoon font-bold text-sm">Salvar Fase</button>
+          </div>
+        </form>`
+      );
+
+      document.getElementById('btnCancelModalForm').addEventListener('click', closeModal);
+      document.getElementById('formPhase').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const fd = new FormData(e.target);
+        const status = String(fd.get('status') || 'PENDENTE');
+        let progress = Math.min(100, Math.max(0, Number(fd.get('progress')) || 0));
+        if (status === 'PAGO!') progress = 100;
+
+        const updated = {
+          ...item,
+          orderLabel: String(fd.get('orderLabel') || '').trim() || `Fase ${nextNum}`,
+          title: String(fd.get('title') || '').trim() || 'Nova Fase',
+          amount: Math.max(0, parseBRLInput(fd.get('amount'))),
+          status,
+          progress,
+          icon: String(fd.get('icon') || 'piggy'),
+          updatedBy: String(fd.get('updatedBy') || roomMeta.actor),
+          warningBadge: String(fd.get('warningBadge') || '').trim()
+        };
+
+        if (isEdit) {
+          const idx = month.phases.findIndex(p => p.id === item.id);
+          if (idx !== -1) month.phases[idx] = updated;
+        } else {
+          month.phases.push(updated);
+        }
+
+        closeModal();
+        playSound(status === 'PAGO!' ? 'paid' : 'pop');
+        persistData(isEdit ? 'Fase atualizada!' : 'Nova fase adicionada!');
+        renderAll();
+      });
+    }
+
+    // Modal: Adicionar ou Editar Entrada (Ouro do Mês)
+    function openIncomeModal(existing = null) {
+      const month = getCurrentMonth();
+      const isEdit = Boolean(existing);
+      const item = existing || {
+        id: `inc-${Date.now()}`,
+        member: roomMeta.actor,
+        description: '',
+        amount: 0,
+        date: todayISO()
+      };
+
+      openModal(
+        isEdit ? 'Editar Entrada de Ouro' : 'Nova Entrada de Ouro (Casal)',
+        `
+        <form id="formIncome" class="space-y-3.5">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-extrabold text-amber-950 mb-1">Quem recebeu?</label>
+              <select name="member" class="w-full rounded-xl border-2 border-[#2b1608] px-3 py-2 font-bold text-sm bg-white">
+                <option value="Danilo" ${item.member === 'Danilo' ? 'selected' : ''}>👨🏽 Danilo</option>
+                <option value="Luciana" ${item.member === 'Luciana' ? 'selected' : ''}>👩🏽 Luciana</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-extrabold text-amber-950 mb-1">Valor (R$)</label>
+              <input name="amount" type="text" inputmode="decimal" required value="${Number(item.amount || 0).toFixed(2).replace('.', ',')}"
+                class="w-full rounded-xl border-2 border-[#2b1608] px-3 py-2 font-cartoon font-bold text-base bg-white" />
+            </div>
+          </div>
+          <div>
+            <label class="block text-xs font-extrabold text-amber-950 mb-1">Descrição</label>
+            <input name="description" type="text" required placeholder="Ex.: Salário, Pix, Renda Extra..." value="${escapeHTML(item.description)}"
+              class="w-full rounded-xl border-2 border-[#2b1608] px-3 py-2 font-bold text-sm bg-white" />
+          </div>
+          <div>
+            <label class="block text-xs font-extrabold text-amber-950 mb-1">Data</label>
+            <input name="date" type="text" value="${escapeHTML(item.date || todayISO())}"
+              class="w-full rounded-xl border-2 border-[#2b1608] px-3 py-2 font-bold text-sm bg-white" />
+          </div>
+          <div class="flex justify-end gap-2 pt-2">
+            <button type="button" id="btnCancelIncome" class="cartoon-btn px-4 py-2 rounded-xl bg-gray-200 font-cartoon font-bold text-sm">Cancelar</button>
+            <button type="submit" class="cartoon-btn px-5 py-2 rounded-xl bg-emerald-400 font-cartoon font-bold text-sm">Salvar Entrada</button>
+          </div>
+        </form>`
+      );
+
+      document.getElementById('btnCancelIncome').addEventListener('click', closeModal);
+      document.getElementById('formIncome').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const fd = new FormData(e.target);
+        const updated = {
+          ...item,
+          member: fd.get('member') === 'Luciana' ? 'Luciana' : 'Danilo',
+          description: String(fd.get('description') || '').trim() || 'Entrada de Ouro',
+          amount: Math.max(0, parseBRLInput(fd.get('amount'))),
+          date: String(fd.get('date') || todayISO()).trim()
+        };
+
+        if (isEdit) {
+          const idx = month.incomes.findIndex(i => i.id === item.id);
+          if (idx !== -1) month.incomes[idx] = updated;
+        } else {
+          month.incomes.push(updated);
+        }
+
+        closeModal();
+        playSound('paid');
+        persistData('Entrada de ouro salva!');
+        renderAll();
+      });
+    }
+
+    // Modal: Lançar Gasto Avulso
+    function openExtraExpenseModal() {
+      const month = getCurrentMonth();
+      openModal(
+        'Novo Gasto Avulso (Fora das 5 Fases)',
+        `
+        <form id="formExtra" class="space-y-3.5">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-extrabold text-amber-950 mb-1">Quem lançou?</label>
+              <select name="member" class="w-full rounded-xl border-2 border-[#2b1608] px-3 py-2 font-bold text-sm bg-white">
+                <option value="Danilo" ${roomMeta.actor === 'Danilo' ? 'selected' : ''}>👨🏽 Danilo</option>
+                <option value="Luciana" ${roomMeta.actor === 'Luciana' ? 'selected' : ''}>👩🏽 Luciana</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-extrabold text-amber-950 mb-1">Valor (R$)</label>
+              <input name="amount" type="text" inputmode="decimal" required placeholder="0,00"
+                class="w-full rounded-xl border-2 border-[#2b1608] px-3 py-2 font-cartoon font-bold text-base bg-white" />
+            </div>
+          </div>
+          <div>
+            <label class="block text-xs font-extrabold text-amber-950 mb-1">Descrição do Gasto</label>
+            <input name="description" type="text" required placeholder="Ex.: Mercado, Farmácia, Combustível..."
+              class="w-full rounded-xl border-2 border-[#2b1608] px-3 py-2 font-bold text-sm bg-white" />
+          </div>
+          <div>
+            <label class="block text-xs font-extrabold text-amber-950 mb-1">Data</label>
+            <input name="date" type="text" value="${todayISO()}"
+              class="w-full rounded-xl border-2 border-[#2b1608] px-3 py-2 font-bold text-sm bg-white" />
+          </div>
+          <div class="flex justify-end gap-2 pt-2">
+            <button type="button" id="btnCancelExtra" class="cartoon-btn px-4 py-2 rounded-xl bg-gray-200 font-cartoon font-bold text-sm">Cancelar</button>
+            <button type="submit" class="cartoon-btn px-5 py-2 rounded-xl bg-amber-300 font-cartoon font-bold text-sm">Lançar Gasto</button>
+          </div>
+        </form>`
+      );
+
+      document.getElementById('btnCancelExtra').addEventListener('click', closeModal);
+      document.getElementById('formExtra').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const fd = new FormData(e.target);
+        const member = fd.get('member') === 'Luciana' ? 'Luciana' : 'Danilo';
+        const description = String(fd.get('description') || '').trim() || 'Gasto Avulso';
+        const amount = Math.max(0, parseBRLInput(fd.get('amount')));
+        const date = String(fd.get('date') || todayISO()).trim();
+
+        month.extras.unshift({
+          id: `ext-${Date.now()}`,
+          member,
+          description,
+          amount,
+          date
+        });
+
+        closeModal();
+        playSound('pop');
+        persistData(`${member} lançou ${formatBRL(amount)}`);
+        renderAll();
+      });
+    }
+
+    // Modal: Novo Mês
+    function openNewMonthModal() {
+      openModal(
+        'Criar Novo Mês da Batalha',
+        `
+        <form id="formNewMonth" class="space-y-3.5">
+          <div>
+            <label class="block text-xs font-extrabold text-amber-950 mb-1">Nome do Mês</label>
+            <input name="label" type="text" required placeholder="Ex.: Janeiro 2027"
+              class="w-full rounded-xl border-2 border-[#2b1608] px-3 py-2 font-bold text-sm bg-white" />
+          </div>
+          <label class="flex items-center gap-2 text-xs sm:text-sm font-bold text-amber-950 cursor-pointer">
+            <input type="checkbox" name="copyStructure" checked class="w-4 h-4 accent-emerald-600" />
+            <span>Copiar entradas e fases do mês atual (reiniciando status para PENDENTE)</span>
+          </label>
+          <div class="flex justify-end gap-2 pt-2">
+            <button type="button" id="btnCancelNewMonth" class="cartoon-btn px-4 py-2 rounded-xl bg-gray-200 font-cartoon font-bold text-sm">Cancelar</button>
+            <button type="submit" class="cartoon-btn px-5 py-2 rounded-xl bg-sky-400 font-cartoon font-bold text-sm">Criar Mês</button>
+          </div>
+        </form>`
+      );
+
+      document.getElementById('btnCancelNewMonth').addEventListener('click', closeModal);
+      document.getElementById('formNewMonth').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const fd = new FormData(e.target);
+        const label = String(fd.get('label') || '').trim() || 'Novo Mês';
+        const copy = fd.get('copyStructure') === 'on';
+        const current = getCurrentMonth();
+        const newId = `mes-${Date.now()}`;
+
+        const created = createInitialMonth(label);
+        created.extras = [];
+        if (copy && current) {
+          created.incomes = current.incomes.map((inc, i) => ({ ...inc, id: `inc-${Date.now()}-${i}` }));
+          created.phases = current.phases.map((p, i) => ({
+            ...p,
+            id: `fase-${Date.now()}-${i}`,
+            status: p.status === 'META EM ANDAMENTO' ? 'META EM ANDAMENTO' : 'PENDENTE',
+            progress: p.status === 'META EM ANDAMENTO' ? 50 : 0,
+            warningBadge: ''
+          }));
+        }
+
+        appState.data.months[newId] = created;
+        appState.data.activeMonthId = newId;
+        closeModal();
+        playSound('paid');
+        persistData(`Mês "${label}" criado!`);
+        renderAll();
+      });
+    }
+
+    // Modal: Sala do Casal (Pareamento com Código de 6 Caracteres + Sincronização em Tempo Real)
+    function openCoupleRoomModal() {
+      const shareUrl = `${window.location.origin}${window.location.pathname}?sala=${encodeURIComponent(roomMeta.roomCode)}`;
+      openModal(
+        '💑 Sala do Casal (2/2 vagas)',
+        `
+        <div class="space-y-4">
+          <div class="bg-amber-50 rounded-2xl p-3.5 border-2 border-[#2b1608]">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-extrabold uppercase text-amber-900">Código da Sala</span>
+              <span class="text-xs font-extrabold px-2.5 py-0.5 rounded-full border border-[#2b1608] ${
+                roomMeta.syncMode === 'cloud' ? 'bg-emerald-300' : 'bg-amber-200'
+              }">
+                ${roomMeta.syncMode === 'cloud' ? '🟢 Sincronizado na Nuvem' : '🟡 Teste Local Instantâneo'}
+              </span>
+            </div>
+
+            <div class="flex items-center gap-2 mt-2">
+              <input
+                id="inputRoomCode"
+                type="text"
+                maxlength="6"
+                value="${escapeHTML(roomMeta.roomCode)}"
+                class="flex-1 uppercase tracking-widest text-center font-cartoon font-bold text-2xl rounded-xl border-2 border-[#2b1608] px-3 py-2 bg-white"
+              />
+              <button
+                id="btnGenerateCode"
+                type="button"
+                class="cartoon-btn px-3 py-2.5 rounded-xl bg-amber-300 font-cartoon font-bold text-xs"
+                title="Gerar novo código"
+              >
+                🎲 Novo
+              </button>
+            </div>
+
+            <div class="mt-3 flex flex-wrap gap-2">
+              <button
+                id="btnJoinRoom"
+                type="button"
+                class="cartoon-btn flex-1 py-2 px-3 rounded-xl bg-emerald-400 font-cartoon font-bold text-sm"
+              >
+                🔗 Entrar / Sincronizar Sala
+              </button>
+              <button
+                id="btnCopyInvite"
+                type="button"
+                class="cartoon-btn py-2 px-3 rounded-xl bg-sky-300 font-cartoon font-bold text-sm"
+              >
+                📋 Copiar Convite
+              </button>
+            </div>
+          </div>
+
+          <div class="text-xs font-bold text-amber-950/85 space-y-1.5 bg-white rounded-2xl p-3 border-2 border-[#2b1608]">
+            <p><strong>Como parear os dois celulares (Danilo e Luciana):</strong></p>
+            <p>1. Escolha quem está usando este celular no topo (<strong>Danilo</strong> ou <strong>Luciana</strong>).</p>
+            <p>2. Envie o código <strong>${escapeHTML(roomMeta.roomCode)}</strong> ou clique em <em>Copiar Convite</em> para mandar no WhatsApp da esposa.</p>
+            <p>3. Quando ambos entrarem na mesma sala com conexão Firebase ativa, qualquer fase marcada como <strong>PAGA!</strong> atualiza na hora nos dois aparelhos.</p>
+          </div>
+
+          <details class="bg-sky-50/80 rounded-2xl p-3 border-2 border-[#2b1608]">
+            <summary class="font-cartoon font-bold text-xs sm:text-sm text-amber-950 cursor-pointer">
+              ⚙️ Configurar Firebase Próprio (opcional para hospedagem externa)
+            </summary>
+            <div class="mt-2 space-y-2">
+              <p class="text-[11px] font-bold text-amber-900/80">
+                Se você hospedar este HTML no GitHub Pages/Vercel, cole abaixo o JSON do seu projeto Firebase para ativar a sincronização entre dois celulares:
+              </p>
+              <textarea
+                id="textareaFirebaseConfig"
+                rows="3"
+                placeholder='{"apiKey":"...","authDomain":"...","projectId":"..."}'
+                class="w-full rounded-xl border-2 border-[#2b1608] p-2 text-xs font-mono bg-white"
+              ></textarea>
+              <button
+                id="btnSaveFirebaseConfig"
+                type="button"
+                class="cartoon-btn w-full py-1.5 rounded-xl bg-amber-300 font-cartoon font-bold text-xs"
+              >
+                Conectar Firebase Config
+              </button>
+            </div>
+          </details>
+        </div>`
+      );
+
+      document.getElementById('btnGenerateCode').addEventListener('click', () => {
+        const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+        let code = '';
+        for (let i = 0; i < 6; i++) code += chars[Math.floor(Math.random() * chars.length)];
+        document.getElementById('inputRoomCode').value = code;
+      });
+
+      document.getElementById('btnJoinRoom').addEventListener('click', async () => {
+        const val = document.getElementById('inputRoomCode').value.trim().toUpperCase();
+        if (!val) return;
+        const ok = await connectCoupleRoom(val, true);
+        closeModal();
+        if (ok) {
+          showToast(`Conectado na Sala do Casal (${val})!`, '💑');
+        } else {
+          showToast(`Sala ${val} ativa em Modo Teste Local!`, '📱');
+        }
+      });
+
+      document.getElementById('btnCopyInvite').addEventListener('click', () => {
+        const code = document.getElementById('inputRoomCode').value.trim().toUpperCase() || roomMeta.roomCode;
+        const text = `💑 Entre na nossa Batalha do Orçamento — Mês a Mês! Código da Sala do Casal: ${code} | Link: ${shareUrl}`;
+        const temp = document.createElement('textarea');
+        temp.value = text;
+        document.body.appendChild(temp);
+        temp.select();
+        document.execCommand('copy');
+        document.body.removeChild(temp);
+        showToast('Convite copiado para enviar no WhatsApp!', '📋');
+      });
+
+      document.getElementById('btnSaveFirebaseConfig').addEventListener('click', async () => {
+        const raw = document.getElementById('textareaFirebaseConfig').value.trim();
+        if (!raw) return;
+        const ready = await initFirebaseIfAvailable(raw);
+        if (ready) {
+          const code = document.getElementById('inputRoomCode').value.trim().toUpperCase() || roomMeta.roomCode;
+          await connectCoupleRoom(code, true);
+          closeModal();
+          showToast('Firebase conectado e Sala do Casal sincronizada!', '🟢');
+        } else {
+          showToast('JSON do Firebase inválido ou sem permissão.', '⚠️');
+        }
+      });
+    }
+
+    // Modal de Restaurar JSON
+    function openImportModal() {
+      openModal(
+        '⬆️ Restaurar Backup JSON',
+        `
+        <div class="space-y-3">
+          <p class="text-xs font-bold text-amber-950/85">
+            Cole o conteúdo do arquivo JSON exportado anteriormente para restaurar todos os meses do casal:
+          </p>
+          <textarea
+            id="importJsonArea"
+            rows="6"
+            placeholder='{"activeMonthId":"2026-12","months":{...}}'
+            class="w-full rounded-xl border-2 border-[#2b1608] p-2.5 text-xs font-mono bg-white"
+          ></textarea>
+          <div class="flex justify-end gap-2">
+            <button type="button" id="btnCancelImport" class="cartoon-btn px-4 py-2 rounded-xl bg-gray-200 font-cartoon font-bold text-sm">Cancelar</button>
+            <button type="button" id="btnConfirmImport" class="cartoon-btn px-5 py-2 rounded-xl bg-emerald-400 font-cartoon font-bold text-sm">Restaurar</button>
+          </div>
+        </div>`
+      );
+
+      document.getElementById('btnCancelImport').addEventListener('click', closeModal);
+      document.getElementById('btnConfirmImport').addEventListener('click', () => {
+        try {
+          const parsed = JSON.parse(document.getElementById('importJsonArea').value);
+          if (!parsed || !parsed.months) throw new Error('Formato inválido');
+          appState.data = parsed;
+          closeModal();
+          persistData('Backup restaurado com sucesso!');
+          renderAll();
+        } catch (err) {
+          showToast('JSON inválido. Verifique o arquivo.', '⚠️');
+        }
+      });
+    }
+
+    // Modal Ajuda
+    function openHelpModal() {
+      openModal(
+        '🎮 Guia Rápido — Batalha do Orçamento',
+        `
+        <div class="space-y-2.5 text-xs sm:text-sm font-bold text-amber-950 leading-relaxed">
+          <p><strong>1. Jogando como Danilo ou Luciana:</strong> Use os botões no topo direito para alternar quem está lançando ou pagando no momento.</p>
+          <p><strong>2. Avançando nas 5 Fases:</strong> Clique no selo vermelho/amarelo/verde de cada fase para mudar entre <em>PENDENTE</em>, <em>EM ANDAMENTO</em> e <em>PAGO!</em>.</p>
+          <p><strong>3. Saldo Livre Automático:</strong> O baú soma as entradas de Danilo e Luciana (R$ 19.196,50) e subtrai automaticamente as 5 fases (R$ 14.720,92) e os gastos avulsos (R$ 397,50), exibindo o Saldo Livre de R$ 4.078,08.</p>
+          <p><strong>4. Instalar no Celular:</strong> Abra no navegador do celular e toque em <em>"Adicionar à tela inicial"</em> para usar como aplicativo.</p>
+        </div>`
+      );
+    }
+
+    // Delegação de cliques
+    document.addEventListener('click', (e) => {
+      const toggleBtn = e.target.closest('[data-toggle-status]');
+      if (toggleBtn) {
+        togglePhaseStatus(toggleBtn.getAttribute('data-toggle-status'));
+        return;
+      }
+
+      const editPhaseBtn = e.target.closest('[data-edit-phase]');
+      if (editPhaseBtn) {
+        const phase = getCurrentMonth().phases.find(p => p.id === editPhaseBtn.getAttribute('data-edit-phase'));
+        if (phase) openPhaseModal(phase);
+        return;
+      }
+
+      const delPhaseBtn = e.target.closest('[data-delete-phase]');
+      if (delPhaseBtn) {
+        const month = getCurrentMonth();
+        month.phases = month.phases.filter(p => p.id !== delPhaseBtn.getAttribute('data-delete-phase'));
+        persistData('Fase removida.');
+        renderAll();
+        return;
+      }
+
+      const editIncBtn = e.target.closest('[data-edit-income]');
+      if (editIncBtn) {
+        const inc = getCurrentMonth().incomes.find(i => i.id === editIncBtn.getAttribute('data-edit-income'));
+        if (inc) openIncomeModal(inc);
+        return;
+      }
+
+      const delIncBtn = e.target.closest('[data-delete-income]');
+      if (delIncBtn) {
+        const month = getCurrentMonth();
+        month.incomes = month.incomes.filter(i => i.id !== delIncBtn.getAttribute('data-delete-income'));
+        persistData('Entrada removida.');
+        renderAll();
+        return;
+      }
+
+      const delExtBtn = e.target.closest('[data-delete-extra]');
+      if (delExtBtn) {
+        const month = getCurrentMonth();
+        month.extras = month.extras.filter(x => x.id !== delExtBtn.getAttribute('data-delete-extra'));
+        persistData('Gasto avulso removido.');
+        renderAll();
+      }
+    });
+
+    // Listeners fixos
+    document.getElementById('btnActorDanilo').addEventListener('click', () => {
+      roomMeta.actor = 'Danilo';
+      saveRoomMeta();
+      playSound('pop');
+      renderAll();
+    });
+
+    document.getElementById('btnActorLuciana').addEventListener('click', () => {
+      roomMeta.actor = 'Luciana';
+      saveRoomMeta();
+      playSound('pop');
+      renderAll();
+    });
+
+    document.getElementById('btnToggleSound').addEventListener('click', () => {
+      appState.soundEnabled = !appState.soundEnabled;
+      document.getElementById('soundIcon').textContent = appState.soundEnabled ? '🔊' : '🔇';
+      document.getElementById('soundLabel').textContent = appState.soundEnabled ? 'Som ON' : 'Som OFF';
+      if (appState.soundEnabled) playSound('pop');
+    });
+
+    document.getElementById('btnHelp').addEventListener('click', openHelpModal);
+    document.getElementById('btnCoupleRoom').addEventListener('click', openCoupleRoomModal);
+    document.getElementById('btnEditGold').addEventListener('click', () => openIncomeModal(null));
+    document.getElementById('btnTotalGoldClick').addEventListener('click', () => openIncomeModal(null));
+    document.getElementById('btnAddIncomeItem').addEventListener('click', () => openIncomeModal(null));
+    document.getElementById('btnAddExpenseItem').addEventListener('click', openExtraExpenseModal);
+    document.getElementById('btnAddPhase').addEventListener('click', () => openPhaseModal(null));
+    document.getElementById('btnNewMonth').addEventListener('click', openNewMonthModal);
+    document.getElementById('btnImportBackup').addEventListener('click', openImportModal);
+
+    document.getElementById('btnExportBackup').addEventListener('click', () => {
+      const jsonStr = JSON.stringify(appState.data, null, 2);
+      const blob = new Blob([jsonStr], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `batalha-orcamento-casal-${roomMeta.roomCode}.json`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('Backup JSON baixado!', '⬇️');
+    });
+
+    document.getElementById('btnResetDefault').addEventListener('click', () => {
+      appState.data = createDefaultData();
+      persistData('Valores iniciais do casal restaurados!');
+      renderAll();
+    });
+
+    document.getElementById('monthSelect').addEventListener('change', (e) => {
+      if (appState.data.months[e.target.value]) {
+        appState.data.activeMonthId = e.target.value;
+        persistData();
+        renderAll();
+      }
+    });
+
+    document.getElementById('btnPrevMonth').addEventListener('click', () => {
+      const keys = Object.keys(appState.data.months);
+      const idx = keys.indexOf(appState.data.activeMonthId);
+      if (idx > 0) {
+        appState.data.activeMonthId = keys[idx - 1];
+        persistData();
+        renderAll();
+      } else {
+        showToast('Este já é o primeiro mês da lista.', 'ℹ️');
+      }
+    });
+
+    document.getElementById('btnNextMonth').addEventListener('click', () => {
+      const keys = Object.keys(appState.data.months);
+      const idx = keys.indexOf(appState.data.activeMonthId);
+      if (idx >= 0 && idx < keys.length - 1) {
+        appState.data.activeMonthId = keys[idx + 1];
+        persistData();
+        renderAll();
+      } else {
+        openNewMonthModal();
+      }
+    });
+
+    // Inicialização automática + leitura de ?sala=CODIGO na URL
+    (async function bootstrap() {
+      const params = new URLSearchParams(window.location.search);
+      const urlRoom = params.get('sala');
+      if (urlRoom) {
+        roomMeta.roomCode = urlRoom.trim().toUpperCase().slice(0, 6);
+        saveRoomMeta();
+      }
+
+      renderAll();
+
+      const firebaseReady = await initFirebaseIfAvailable();
+      if (firebaseReady) {
+        await connectCoupleRoom(roomMeta.roomCode, true);
+      }
+    })();
+  </script>
+</body>
+</html>
