@@ -6,6 +6,12 @@
   <meta name="theme-color" content="#6fd2ff" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="application-name" content="Batalha do Orçamento" />
+  <meta name="apple-mobile-web-app-title" content="Batalha Orçamento" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+  <link rel="apple-touch-icon" href="./icon.svg" />
   <title>Batalha do Orçamento — Mês a Mês (Casal)</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -1081,6 +1087,37 @@
               <rect x="27" y="36" width="9" height="9" rx="1.5" fill="#7dd3fc" stroke="#2b1608" stroke-width="2.5"/>
               <rect x="60" y="36" width="9" height="9" rx="1.5" fill="#7dd3fc" stroke="#2b1608" stroke-width="2.5"/>
             </svg>`;
+        case 'gold-coin':
+          return `
+            <svg viewBox="0 0 96 80" class="w-18 h-16">
+              <ellipse cx="48" cy="72" rx="28" ry="6" fill="#2b1608" fill-opacity="0.18"/>
+              <circle cx="48" cy="40" r="28" fill="#f59e0b" stroke="#2b1608" stroke-width="4"/>
+              <circle cx="48" cy="40" r="21" fill="#fde047" stroke="#d97706" stroke-width="2.5"/>
+              <text x="48" y="48" text-anchor="middle" font-family="Fredoka, Nunito, sans-serif" font-weight="700" font-size="26" fill="#92400e" stroke="#2b1608" stroke-width="1.2">$</text>
+              <path d="M24 18L27 24L33 27L27 30L24 36L21 30L15 27L21 24L24 18Z" fill="#ffffff" stroke="#2b1608" stroke-width="2" stroke-linejoin="round"/>
+            </svg>`;
+        case 'money-bag':
+          return `
+            <svg viewBox="0 0 96 80" class="w-18 h-16">
+              <ellipse cx="48" cy="73" rx="30" ry="6" fill="#2b1608" fill-opacity="0.18"/>
+              <path d="M35 20C32 13 38 10 48 10C58 10 64 13 61 20L67 27H29L35 20Z" fill="#eab308" stroke="#2b1608" stroke-width="4" stroke-linejoin="round"/>
+              <path d="M26 27C16 36 16 64 32 68H64C80 64 80 36 70 27H26Z" fill="#fbbf24" stroke="#2b1608" stroke-width="4" stroke-linejoin="round"/>
+              <rect x="33" y="24" width="30" height="7" rx="3" fill="#ef4444" stroke="#2b1608" stroke-width="3"/>
+              <text x="48" y="56" text-anchor="middle" font-family="Fredoka, Nunito, sans-serif" font-weight="700" font-size="25" fill="#78350f">$</text>
+            </svg>`;
+        case 'open-chest':
+          return `
+            <svg viewBox="0 0 104 80" class="w-20 h-16">
+              <ellipse cx="52" cy="73" rx="36" ry="6" fill="#2b1608" fill-opacity="0.18"/>
+              <path d="M18 32L28 12C44 8 60 8 76 12L86 32H18Z" fill="#b45309" stroke="#2b1608" stroke-width="3.8" stroke-linejoin="round"/>
+              <circle cx="36" cy="24" r="9" fill="#fde047" stroke="#2b1608" stroke-width="3"/>
+              <circle cx="52" cy="21" r="10" fill="#facc15" stroke="#2b1608" stroke-width="3"/>
+              <circle cx="68" cy="24" r="9" fill="#fde047" stroke="#2b1608" stroke-width="3"/>
+              <rect x="20" y="32" width="64" height="36" rx="7" fill="#f59e2d" stroke="#2b1608" stroke-width="4"/>
+              <rect x="29" y="32" width="9" height="36" fill="#fbbf24" stroke="#2b1608" stroke-width="3"/>
+              <rect x="66" y="32" width="9" height="36" fill="#fbbf24" stroke="#2b1608" stroke-width="3"/>
+              <rect x="46" y="28" width="12" height="14" rx="3" fill="#fef08a" stroke="#2b1608" stroke-width="3"/>
+            </svg>`;
         case 'piggy':
         default:
           return `
@@ -1552,6 +1589,9 @@
                 <option value="handshake" ${item.icon === 'handshake' ? 'selected' : ''}>🤝 Acordo</option>
                 <option value="school" ${item.icon === 'school' ? 'selected' : ''}>🏫 Escola / Contas</option>
                 <option value="piggy" ${item.icon === 'piggy' ? 'selected' : ''}>🐷💰 Reserva / Cofrinho</option>
+                <option value="gold-coin" ${item.icon === 'gold-coin' ? 'selected' : ''}>🪙 Moeda de Ouro</option>
+                <option value="money-bag" ${item.icon === 'money-bag' ? 'selected' : ''}>💰 Saco de Dinheiro</option>
+                <option value="open-chest" ${item.icon === 'open-chest' ? 'selected' : ''}>🔓💎 Baú Aberto Cheio de Ouro</option>
               </select>
             </div>
             <div>
@@ -2382,6 +2422,15 @@
         }
       });
     })();
+  </script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch((err) => {
+          console.warn('Service Worker registro opcional falhou:', err);
+        });
+      });
+    }
   </script>
 </body>
 </html>

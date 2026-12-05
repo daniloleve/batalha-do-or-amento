@@ -1,0 +1,19 @@
+{
+  "name": "Batalha do Orçamento — Mês a Mês",
+  "short_name": "Batalha Orçamento",
+  "description": "Controle financeiro do casal Danilo & Luciana integrado ao Google Sheets.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#64ceff",
+  "theme_color": "#6fd2ff",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
