@@ -374,10 +374,11 @@
           <button
             id="btnSheetsConfig"
             type="button"
-            class="cartoon-btn px-2.5 py-1.5 rounded-xl bg-gradient-to-b from-emerald-300 to-emerald-500 text-amber-950 font-cartoon font-bold text-xs sm:text-sm shrink-0"
+            class="cartoon-btn px-3 py-1.5 rounded-xl bg-gradient-to-b from-emerald-300 to-emerald-500 text-amber-950 font-cartoon font-bold text-xs sm:text-sm shrink-0 flex items-center gap-1"
             title="Configurar senha e sincronizar com o Google Sheets"
           >
-            🔑 Sheets
+            <span>🔑</span>
+            <span>Sheets</span>
           </button>
         </div>
 
@@ -2120,9 +2121,15 @@
     const SHEETS_TOKEN_KEY = 'batalha_orcamento_sheets_token_v1';
     const SHEETS_POLL_MS = 45000; // Consulta automática a cada 45s
 
-    let sheetsToken = '';
+    const DEFAULT_SHEETS_TOKEN = 'danda07';
+    let sheetsToken = DEFAULT_SHEETS_TOKEN;
     try {
-      sheetsToken = localStorage.getItem(SHEETS_TOKEN_KEY) || '';
+      const savedToken = localStorage.getItem(SHEETS_TOKEN_KEY);
+      if (savedToken !== null && savedToken.trim() !== '') {
+        sheetsToken = savedToken.trim();
+      } else {
+        localStorage.setItem(SHEETS_TOKEN_KEY, DEFAULT_SHEETS_TOKEN);
+      }
     } catch (e) {}
 
     let isSyncingSheets = false;
