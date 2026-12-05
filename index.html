@@ -371,6 +371,14 @@
           >
             💑 Parear
           </button>
+          <button
+            id="btnSheetsConfig"
+            type="button"
+            class="cartoon-btn px-2.5 py-1.5 rounded-xl bg-gradient-to-b from-emerald-300 to-emerald-500 text-amber-950 font-cartoon font-bold text-xs sm:text-sm shrink-0"
+            title="Configurar senha e sincronizar com o Google Sheets"
+          >
+            🔑 Sheets
+          </button>
         </div>
 
         <!-- Seletor de Quem está Lançando (Danilo ou Luciana) -->
@@ -916,6 +924,11 @@
             const membersCount = Object.keys(remoteData.members || {}).length;
             roomMeta.memberSlot = `${Math.min(2, Math.max(1, membersCount))}/2`;
 
+            if (remoteData.sheetsSyncTs && remoteData.sheetsSyncTs > (roomMeta.lastSeenSheetsSync || 0)) {
+              roomMeta.lastSeenSheetsSync = remoteData.sheetsSyncTs;
+              saveRoomMeta();
+              syncFromGoogleSheets(false);
+            }
             if (remoteData.budgetJson) {
               try {
                 const parsed = JSON.parse(remoteData.budgetJson);
@@ -966,6 +979,7 @@
               roomCode: roomMeta.roomCode,
               budgetJson: JSON.stringify(appState.data),
               updatedAt: appState.data.updatedAt,
+              sheetsSyncTs: appState.data.updatedAt,
               updatedBy: roomMeta.actor
             },
             { merge: true }
@@ -2099,7 +2113,235 @@
       }
     });
 
-    // Inicialização automática + leitura de ?sala=CODIGO na URL
+    // =========================================================================
+    // INTEGRAÇÃO BIDIRECIONAL: SITE (GITHUB) <-> GOOGLE APPS SCRIPT <-> SHEETS
+    // =========================================================================
+    const SHEETS_WEB_APP_URL = 'https://script.google.com/macros/s/AKfycby_4yrFIQO-zlK3TQSpGboOA0O3Jv6ITEiS3vZRPy_fOTQRfe4WqN7AZNfOyAKnsY-ipg/exec';
+    const SHEETS_TOKEN_KEY = 'batalha_orcamento_sheets_token_v1';
+    const SHEETS_POLL_MS = 45000; // Consulta automática a cada 45s
+
+    let sheetsToken = '';
+    try {
+      sheetsToken = localStorage.getItem(SHEETS_TOKEN_KEY) || '';
+    } catch (e) {}
+
+    let isSyncingSheets = false;
+    let lastKnownSheetEdit = 0;
+
+    function openSheetsAuthModal(forcePrompt = false) {
+      openModal(
+        '🔑 Conexão com Google Sheets',
+        `
+        <div class="space-y-3.5">
+          <p class="text-xs sm:text-sm font-bold text-amber-950/90">
+            ${forcePrompt
+              ? 'Digite a senha secreta do casal (danda07) para conectar este aparelho à planilha:'
+              : 'Gerencie a senha de acesso à planilha e force uma sincronização agora.'}
+          </p>
+          <div>
+            <label class="block text-xs font-extrabold text-amber-950 mb-1">Senha Secreta do Casal (Apps Script)</label>
+            <input
+              id="inputSheetsToken"
+              type="password"
+              value="${escapeHTML(sheetsToken)}"
+              placeholder="Digite a senha do casal"
+              class="w-full rounded-xl border-2 border-[#2b1608] px-3 py-2 font-bold text-sm bg-white"
+            />
+          </div>
+          <div class="flex flex-wrap justify-end gap-2 pt-2">
+            <button type="button" id="btnTestSheetsNow" class="cartoon-btn px-3.5 py-2 rounded-xl bg-sky-300 font-cartoon font-bold text-xs sm:text-sm">
+              🔄 Sincronizar Agora
+            </button>
+            <button type="button" id="btnSaveSheetsToken" class="cartoon-btn px-4 py-2 rounded-xl bg-emerald-400 font-cartoon font-bold text-xs sm:text-sm">
+              Salvar e Conectar
+            </button>
+          </div>
+        </div>`
+      );
+
+      document.getElementById('btnSaveSheetsToken').addEventListener('click', async () => {
+        const val = document.getElementById('inputSheetsToken').value.trim();
+        sheetsToken = val;
+        try {
+          localStorage.setItem(SHEETS_TOKEN_KEY, sheetsToken);
+        } catch (e) {}
+        closeModal();
+        await syncFromGoogleSheets(true);
+      });
+
+      document.getElementById('btnTestSheetsNow').addEventListener('click', async () => {
+        const val = document.getElementById('inputSheetsToken').value.trim();
+        if (val) {
+          sheetsToken = val;
+          try { localStorage.setItem(SHEETS_TOKEN_KEY, sheetsToken); } catch (e) {}
+        }
+        closeModal();
+        await syncFromGoogleSheets(true);
+      });
+    }
+
+    document.getElementById('btnSheetsConfig').addEventListener('click', () => openSheetsAuthModal(false));
+
+    function mergeSheetsMonthsIntoState(remoteMonths) {
+      if (!remoteMonths || typeof remoteMonths !== 'object') return false;
+      let changed = false;
+
+      Object.keys(remoteMonths).forEach(monthId => {
+        const incoming = remoteMonths[monthId];
+        if (!incoming) return;
+
+        const existing = appState.data.months[monthId] || createInitialMonth(incoming.label || monthId);
+        existing.label = incoming.label || existing.label;
+
+        if (Array.isArray(incoming.incomes) && incoming.incomes.length > 0) {
+          existing.incomes = incoming.incomes;
+          changed = true;
+        }
+        if (Array.isArray(incoming.phases) && incoming.phases.length > 0) {
+          existing.phases = incoming.phases.map(p => {
+            const prevMatch = (existing.phases || []).find(op => op.id === p.id || op.title === p.title);
+            return {
+              ...p,
+              icon: prevMatch ? prevMatch.icon : p.icon,
+              theme: prevMatch ? prevMatch.theme : p.theme
+            };
+          });
+          changed = true;
+        }
+        if (Array.isArray(incoming.extras)) {
+          existing.extras = incoming.extras;
+          changed = true;
+        }
+
+        appState.data.months[monthId] = existing;
+      });
+
+      return changed;
+    }
+
+    async function syncFromGoogleSheets(showFeedback = false) {
+      if (!SHEETS_WEB_APP_URL || isSyncingSheets) return;
+      if (!sheetsToken) {
+        if (showFeedback) openSheetsAuthModal(true);
+        return;
+      }
+
+      isSyncingSheets = true;
+      try {
+        const url = `${SHEETS_WEB_APP_URL}?action=getAll&token=${encodeURIComponent(sheetsToken)}&_t=${Date.now()}`;
+        const resp = await fetch(url, { method: 'GET', cache: 'no-store' });
+        const data = await resp.json();
+
+        if (!data || !data.ok) {
+          if (showFeedback) {
+            showToast(data && data.error ? data.error : 'Falha ao ler o Google Sheets.', '⚠️');
+          }
+          return;
+        }
+
+        const remoteEdit = Number(data.lastSheetEdit || 0);
+        if (remoteEdit && remoteEdit === lastKnownSheetEdit && !showFeedback) {
+          return;
+        }
+        lastKnownSheetEdit = remoteEdit;
+
+        const hadChanges = mergeSheetsMonthsIntoState(data.months);
+        if (hadChanges) {
+          appState.data.updatedAt = Math.max(appState.data.updatedAt || 0, remoteEdit || Date.now());
+          try {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(appState.data));
+          } catch (e) {}
+          renderAll();
+        }
+
+        if (showFeedback) {
+          showToast('Sincronizado com o Google Sheets!', '📊');
+        }
+      } catch (err) {
+        console.warn('Erro ao consultar Google Sheets:', err);
+        if (showFeedback) {
+          showToast('Não foi possível consultar o Sheets agora.', '⚠️');
+        }
+      } finally {
+        isSyncingSheets = false;
+      }
+    }
+
+    async function pushActionToGoogleSheets(actionName, payloadExtra = {}) {
+      if (!SHEETS_WEB_APP_URL) return;
+      if (!sheetsToken) {
+        openSheetsAuthModal(true);
+        return;
+      }
+
+      try {
+        const body = {
+          token: sheetsToken,
+          action: actionName,
+          monthId: appState.data.activeMonthId,
+          actor: roomMeta.actor,
+          ...payloadExtra
+        };
+
+        await fetch(SHEETS_WEB_APP_URL, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(body)
+        });
+
+        setTimeout(() => {
+          syncFromGoogleSheets(false);
+        }, 1400);
+      } catch (err) {
+        console.warn('Erro ao enviar ação ao Google Sheets:', err);
+      }
+    }
+
+    // Intercepta alteração de status das fases para gravar no Google Sheets
+    const _origTogglePhase = togglePhaseStatus;
+    togglePhaseStatus = function(phaseId) {
+      _origTogglePhase(phaseId);
+      const phase = getCurrentMonth().phases.find(p => p.id === phaseId);
+      if (phase) {
+        pushActionToGoogleSheets('togglePhaseStatus', { phase });
+      }
+    };
+
+    // Intercepta criação/edição de fases, entradas e gastos avulsos
+    document.addEventListener('submit', (e) => {
+      if (e.target && e.target.id === 'formPhase') {
+        const month = getCurrentMonth();
+        const lastPhase = month.phases[month.phases.length - 1];
+        if (lastPhase) pushActionToGoogleSheets('savePhase', { phase: lastPhase });
+      } else if (e.target && e.target.id === 'formIncome') {
+        const month = getCurrentMonth();
+        const lastInc = month.incomes[month.incomes.length - 1];
+        if (lastInc) pushActionToGoogleSheets('saveIncome', { income: lastInc });
+      } else if (e.target && e.target.id === 'formExtra') {
+        const month = getCurrentMonth();
+        const firstExt = month.extras[0];
+        if (firstExt) pushActionToGoogleSheets('saveExtra', { extra: firstExt });
+      }
+    }, true);
+
+    // Intercepta exclusões de fases, entradas e gastos avulsos
+    document.addEventListener('click', (e) => {
+      const delPhaseBtn = e.target.closest('[data-delete-phase]');
+      if (delPhaseBtn) {
+        pushActionToGoogleSheets('deletePhase', { phaseId: delPhaseBtn.getAttribute('data-delete-phase') });
+      }
+      const delIncBtn = e.target.closest('[data-delete-income]');
+      if (delIncBtn) {
+        pushActionToGoogleSheets('deleteIncome', { incomeId: delIncBtn.getAttribute('data-delete-income') });
+      }
+      const delExtBtn = e.target.closest('[data-delete-extra]');
+      if (delExtBtn) {
+        pushActionToGoogleSheets('deleteExtra', { extraId: delExtBtn.getAttribute('data-delete-extra') });
+      }
+    }, true);
+
+    // Inicialização automática + leitura de ?sala=CODIGO na URL + consulta periódica
     (async function bootstrap() {
       const params = new URLSearchParams(window.location.search);
       const urlRoom = params.get('sala');
@@ -2110,10 +2352,28 @@
 
       renderAll();
 
+      if (sheetsToken) {
+        await syncFromGoogleSheets(false);
+      } else {
+        openSheetsAuthModal(true);
+      }
+
       const firebaseReady = await initFirebaseIfAvailable();
       if (firebaseReady) {
         await connectCoupleRoom(roomMeta.roomCode, true);
       }
+
+      setInterval(() => {
+        if (!document.hidden && sheetsToken) {
+          syncFromGoogleSheets(false);
+        }
+      }, SHEETS_POLL_MS);
+
+      document.addEventListener('visibilitychange', () => {
+        if (!document.hidden && sheetsToken) {
+          syncFromGoogleSheets(false);
+        }
+      });
     })();
   </script>
 </body>
